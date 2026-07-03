@@ -1,0 +1,6 @@
+/usr/local/lsws/fcgi-bin/lswsgi_wrapper: line 9: /bin/set_env_vars.py: No such file or directory
+/usr/local/lsws/fcgi-bin/lswsgi_wrapper: line 18: exec: : not found
+/usr/local/lsws/fcgi-bin/lswsgi_wrapper: line 9: /bin/set_env_vars.py: No such file or directory
+/usr/local/lsws/fcgi-bin/lswsgi_wrapper: line 18: exec: : not found
+/usr/local/lsws/fcgi-bin/lswsgi_wrapper: line 9: /bin/set_env_vars.py: No such file or directory
+/usr/local/lsws/fcgi-bin/lswsgi_wrapper: line 18: exec: : not found
