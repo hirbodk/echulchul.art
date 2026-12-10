@@ -4,8 +4,8 @@ project: salt-archive
 artists: [setayesh, hiri]
 year: 2024
 thumbnail: ./thumb.jpg
-template: text
 excerpt: SAMPLE. What salt remembers, in eleven fragments.
+template: text
 order: 2
 blocks:
   - type: title

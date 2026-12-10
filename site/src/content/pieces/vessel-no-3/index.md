@@ -4,8 +4,8 @@ project: salt-archive
 artists: [setayesh]
 year: 2024
 thumbnail: ./thumb.jpg
-template: object
 excerpt: SAMPLE. Clay, salt, 31 cm.
+template: object
 order: 1
 blocks:
   - type: title
@@ -21,7 +21,7 @@ blocks:
   - type: gallery
     layout: grid
     images:
-      - { image: ./01.jpg, alt: "SAMPLE: detail 1", caption: detail }
-      - { image: ./02.jpg, alt: "SAMPLE: detail 2", caption: residue }
-      - { image: ./03.jpg, alt: "SAMPLE: detail 3", caption: crust }
+      - {image: ./01.jpg, alt: "SAMPLE: detail 1", caption: detail}
+      - {image: ./02.jpg, alt: "SAMPLE: detail 2", caption: residue}
+      - {image: ./03.jpg, alt: "SAMPLE: detail 3", caption: crust}
 ---

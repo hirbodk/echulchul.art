@@ -3,8 +3,8 @@ title: Xatoxal IX
 project: xatoxal
 artists: [hiri]
 thumbnail: ./photo.jpg
-template: object
 excerpt: Clay wind instrument. (Draft text)
+template: object
 order: 9
 blocks:
   - type: slides

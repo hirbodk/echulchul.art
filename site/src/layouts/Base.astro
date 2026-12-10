@@ -16,6 +16,8 @@ const bgFilter = [background?.blur ? `blur(${background.blur}px)` : '', backgrou
   .filter(Boolean).join(' ');
 const fullTitle = title === 'echulchul' ? 'echulchul' : `${title} · echulchul`;
 const path = Astro.url.pathname;
+// Set SITE_NOINDEX=1 when building a preview/staging copy, so search engines skip it.
+const noindex = process.env.SITE_NOINDEX === '1';
 const nav = [
   { href: '/works', label: 'Works' },
   { href: '/people', label: 'People' },
@@ -29,6 +31,7 @@ const nav = [
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     {description && <meta name="description" content={description} />}
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <Font cssVariable="--font-display" preload />
     <Font cssVariable="--font-body" preload />

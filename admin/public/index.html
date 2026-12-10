@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>echulchul · admin</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <strong class="brand">echulchul <span>admin</span></strong>
+    <span id="git-status" class="git-status">…</span>
+    <div class="spacer"></div>
+    <button id="btn-sync" title="Get the latest changes from GitHub">Sync</button>
+    <button id="btn-check" title="Build the site to check for mistakes">Check</button>
+    <button id="btn-publish" class="primary" title="Check, then commit and push to GitHub">Publish</button>
+    <button id="btn-preview" title="Show or hide the preview">Preview</button>
+  </header>
+  <div class="layout">
+    <nav id="sidebar" class="sidebar"></nav>
+    <main id="editor" class="editor"><p class="hint">Choose something on the left, or make something new.</p></main>
+    <aside id="preview" class="preview">
+      <div class="preview-bar"><span id="preview-url"></span><button id="btn-reload" title="Reload preview">↻</button><a id="preview-open" target="_blank" rel="noopener">open ↗</a></div>
+      <iframe id="preview-frame" title="Preview"></iframe>
+    </aside>
+  </div>
+  <div id="log" class="log" hidden><button class="close" aria-label="Close">×</button><pre></pre></div>
+  <script src="/vendor/moveable.js"></script>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

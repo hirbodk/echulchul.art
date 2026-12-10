@@ -27,8 +27,8 @@ Source brief: the handover doc (copy it to `docs/handover.md` for reference).
 | 0 | Setup | Folders, `.gitignore`, docs in place | ☑ |
 | 1 | Decisions | Q4 URLs, Q5 structure, first lean on Q2/Q3 | ☑ |
 | 2 | Prototype | Astro site running locally with sample content, blocks, canvas, sketch | ◐ first pass built, review by eye |
-| 3 | Staging preview | Prototype viewable online, old site untouched | ☐ |
-| 4 | Admin v1 | Local editor: pages, blocks, images, canvas drag, Publish | ☐ |
+| 3 | Staging preview | Prototype viewable online, old site untouched | ◐ site ready; Cloudflare account + connect is Hiri's step |
+| 4 | Admin v1 | Local editor: pages, blocks, images, canvas drag, Publish | ◐ built + tested; second OS account left |
 | 5 | Migration | Live Wagtail content + WordPress images exported to new format, redirects | ☐ |
 | 6 | Content review | Content checked/filled on staging; decide migrate vs. fresh per item | ☐ |
 | 7 | Cutover | New site serves echulchul.art, rollback ready | ☐ |
@@ -100,20 +100,38 @@ Options (decide here):
 Either way: `noindex` meta / `robots.txt` on staging so search engines don't index it.
 The choice here usually decides Q1 (final host) too.
 
-_Details: TBD_
+**Chosen: A (Cloudflare Pages).** Done in the repo:
+- Build with `SITE_NOINDEX=1` → every page gets `<meta name="robots" content="noindex, nofollow">` and `/robots.txt` says `Disallow: /`. Without it (the real site later) both are open.
+- `site/public/_headers`: security headers (CSP, nosniff, referrer policy, no framing by other sites). Sketches get a looser CSP since they run sandboxed.
+
+Steps for Hiri (needs your Cloudflare login; free plan is enough):
+1. Sign up / log in at dash.cloudflare.com → **Workers & Pages** → **Create** → **Pages** → **Connect to Git** → allow access to `hirbodk/echulchul.art` only.
+2. Build settings:
+   - Production branch: `main`
+   - Framework preset: Astro
+   - Root directory: `site`
+   - Build command: `npm run build`
+   - Build output directory: `dist`
+3. Environment variables: `NODE_VERSION` = `22.23.4` (or newer), `SITE_NOINDEX` = `1`.
+4. Save and deploy → the preview lives at `https://<project>.pages.dev`. Every push to `main` rebuilds it (the old site is unaffected: on the Namecheap server the new folders just sit unused in the checkout, outside `public_html`).
+5. Optional: Settings → Access policy, to put the preview behind a login.
+
+- [x] 3.1 noindex switch + robots.txt + security headers
+- [ ] 3.2 Cloudflare project connected (Hiri)
 
 ## Phase 4 — Admin v1
 
-- [ ] 4.1 Tech choice (Q9): separate small Node server on `127.0.0.1` vs. Astro dev integration
-- [ ] 4.2 Project list + "New" (type + template)
-- [ ] 4.3 Page editor: front matter fields, block list (add / reorder / delete)
-- [ ] 4.4 Image import: drag-and-drop, bulk add, titles from filenames, resize with sharp (Q10)
-- [ ] 4.5 Canvas editor (Moveable.js): move / resize / rotate, desktop ↔ phone, lettering panel
-- [ ] 4.6 Live preview beside the editor
-- [ ] 4.7 Sync & Publish: pull on open, `pull --rebase` → commit → push, conflict display
-- [ ] 4.8 Second OS account setup (Q7)
+- [x] 4.1 Tech choice (Q9): **separate small Node server** (`admin/server.mjs`, `node:http`), bound to `127.0.0.1:4322`. Deps: yaml, sharp, moveable (all MIT/Apache).
+- [x] 4.2 Project list + "New" (type + template: performance, object, text, empty)
+- [x] 4.3 Page editor: front matter fields, block list (add / reorder by drag or arrows / delete), slides variants
+- [x] 4.4 Image import: drag-and-drop or pick, bulk add, titles from filenames. Q10: **resize on import** (max 2400 px, JPEG q86, EXIF/GPS removed, orientation applied); the site makes responsive sizes at build.
+- [x] 4.5 Canvas editor (Moveable.js): move / resize / rotate, arrow-key nudge, desktop ↔ phone (writes `mobile:`), add drawing / text / image, upload SVG (cleaned, black → currentColor)
+- [x] 4.6 Live preview beside the editor (Astro dev server, started by the admin if needed)
+- [x] 4.7 Sync & Publish: pull on open; Publish = build check → commit only content folders → `pull --rebase` → push; conflicts abort the rebase and name the files
+- [ ] 4.8 Second OS account setup (Q7): see `admin/README.md`
 
-_Details: TBD_
+How to use: `admin/README.md`. Tested: round-trip save of all entries (stable, style kept), create piece, photo import (4800 px with GPS → 2400 px, no EXIF), canvas drag/nudge/phone, Check, publish + conflict in a throwaway clone, host/origin/path-traversal checks.
+Saving keeps the YAML's style and comments (the file is updated in place, not rewritten). Content files were normalized once to the YAML library's spacing (`{a: b}`), so later diffs show only real edits.
 
 ## Phase 5 — Migration (live data)
 
@@ -176,3 +194,6 @@ Events (+ `.ics`), more blocks, lettering library, stroke-draw animation, sketch
 | 2026-12-10 | Q2: nav = Works, People, About (+ Events v2) |
 | 2026-12-10 | Q3: prototype home in both directions, choose by eye |
 | 2026-12-10 | Q3 chosen: **variant A** (dark literary theme + canvases). Optional full-screen page background photos, Katya-style, per page |
+| 2026-12-10 | Staging host: Cloudflare Pages (`*.pages.dev`), `SITE_NOINDEX=1` |
+| 2026-12-10 | Q9: admin = separate small Node server on 127.0.0.1, never deployed |
+| 2026-12-10 | Q10: images resized on import (2400 px, metadata stripped); responsive sizes at build |
