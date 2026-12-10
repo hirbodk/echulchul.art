@@ -1,0 +1,18 @@
+---
+import type { Block } from '../lib/blocks-schema';
+import { mdInline } from '../lib/content';
+interface Props { block: Extract<Block, { type: 'credits' }> }
+const { block } = Astro.props;
+---
+<section class="wrap narrow credits">
+  {block.title && <h2 class="label">{block.title}</h2>}
+  <dl>
+    {block.items.map((it) => (<><dt class="label">{it.label}</dt><dd set:html={mdInline(it.value)} /></>))}
+  </dl>
+</section>
+
+<style>
+  dl { display: grid; grid-template-columns: max-content 1fr; gap: .35rem 2rem; align-items: baseline; }
+  dd { font-size: 1.1rem; }
+  h2 { margin-bottom: 1rem; }
+</style>

@@ -1,0 +1,141 @@
+---
+// Free canvas: a background with items placed by % of the canvas.
+import { Image } from 'astro:assets';
+import type { Block } from '../lib/blocks-schema';
+import { lettering } from '../lib/lettering';
+import { mdInline } from '../lib/content';
+
+type CanvasBlock = Extract<Block, { type: 'canvas' }>;
+interface Props { block: CanvasBlock; first?: boolean }
+const { block, first = false } = Astro.props;
+const { aspect, mobileAspect, mobileMode, background: bg, items } = block;
+const viewport = aspect === 'viewport';
+
+const fonts: Record<string, string> = {
+  display: 'var(--font-display)', body: 'var(--font-body)', mono: 'var(--font-mono)', hand: 'var(--font-hand)',
+};
+
+// stacking order on phones: top-to-bottom, then left-to-right
+const order = [...items.keys()].sort((a, b) => items[a].y - items[b].y || items[a].x - items[b].x);
+
+const rendered = items.map((item, i) => {
+  const m = item.mobile ?? {};
+  const pinned = m.x !== undefined || m.y !== undefined;
+  const vars = [
+    `--x:${item.x}%`, `--y:${item.y}%`, `--w:${item.width}%`, `--r:${item.rotate}deg`, `--z:${item.z}`,
+    `--order:${order.indexOf(i)}`,
+    item.color && `--c:${item.color}`,
+    item.hoverColor && `--hc:${item.hoverColor}`,
+    item.size && `--size:${item.size}`,
+    item.font && `--font:${fonts[item.font]}`,
+    m.x !== undefined && `--mx:${m.x}%`,
+    m.y !== undefined && `--my:${m.y}%`,
+    m.width !== undefined && `--mw:${m.width}%`,
+    m.rotate !== undefined && `--mr:${m.rotate}deg`,
+  ].filter(Boolean).join(';');
+  const cls = ['item', `item-${item.type}`, pinned && 'pinned', m.hidden && 'm-hidden'];
+  if (item.type === 'drawing' && !item.src) throw new Error('canvas drawing item needs `src`');
+  if (item.type === 'image' && !item.image) throw new Error('canvas image item needs `image`');
+  return { item, vars, cls };
+});
+---
+<section
+  class:list={['canvas', `m-${mobileMode}`, { viewport }]}
+  style={[!viewport && `--aspect:${aspect}`, mobileAspect && `--m-aspect:${mobileAspect}`].filter(Boolean).join(';')}
+>
+  {bg && (
+    <div class:list={['canvas-bg', { gray: bg.grayscale }]} style={bg.color ? `background:${bg.color}` : undefined}>
+      {bg.kind === 'image' && bg.image && (
+        <Image src={bg.image} alt="" widths={[800, 1400, 2000, 2600]} sizes="100vw"
+          loading={first ? 'eager' : 'lazy'} fetchpriority={first ? 'high' : 'auto'} />
+      )}
+      {bg.kind === 'video' && bg.src && (
+        <video src={bg.src} poster={bg.poster?.src} autoplay muted loop playsinline aria-hidden="true"></video>
+      )}
+      {bg.kind === 'sketch' && bg.src && (
+        <iframe src={`/sketches/${bg.src}/index.html`} sandbox="allow-scripts" loading="lazy"
+          title="Background sketch" tabindex="-1"></iframe>
+      )}
+      {bg.dim > 0 && <div class="dim" style={`opacity:${bg.dim}`}></div>}
+    </div>
+  )}
+
+  {rendered.map(({ item, vars, cls }) => {
+    const Tag = item.link ? 'a' : 'div';
+    const label = item.label ?? (item.type === 'text' ? undefined : item.src);
+    return (
+      <Tag class:list={cls} style={vars} href={item.link}
+        aria-label={item.type !== 'text' ? label : undefined}
+        role={!item.link && item.type === 'drawing' ? 'img' : undefined}>
+        {item.type === 'drawing' && <Fragment set:html={lettering(item.src!)} />}
+        {item.type === 'image' && item.image && (
+          <Image src={item.image} alt={item.link ? '' : (item.label ?? '')} widths={[400, 800, 1200]}
+            sizes={`${item.width}vw`} />
+        )}
+        {item.type === 'text' && <span set:html={mdInline(item.text ?? '')} />}
+      </Tag>
+    );
+  })}
+</section>
+
+<style>
+  .canvas {
+    position: relative;
+    width: 100%;
+    container-type: inline-size;
+    overflow: hidden;
+    aspect-ratio: var(--aspect, 16/9);
+  }
+  .canvas.viewport { aspect-ratio: auto; height: 100svh; }
+  :global(.has-header) .canvas.viewport { height: calc(100svh - var(--header-h)); }
+
+  .canvas-bg { position: absolute; inset: 0; z-index: 0; }
+  .canvas-bg :is(img, video, iframe) { width: 100%; height: 100%; object-fit: cover; border: 0; }
+  .canvas-bg .dim { position: absolute; inset: 0; background: #000; pointer-events: none; }
+  .canvas-bg.gray img { filter: grayscale(100%) contrast(1.05); transition: filter 1.2s; }
+  .canvas:hover .canvas-bg.gray img { filter: grayscale(40%) contrast(1.05); }
+
+  .item {
+    position: absolute;
+    left: var(--x); top: var(--y); width: var(--w);
+    transform: rotate(var(--r));
+    z-index: var(--z);
+    color: var(--c, var(--fg));
+    text-decoration: none;
+    transition: color .25s, transform .25s;
+  }
+  .item :global(svg) { width: 100%; height: auto; overflow: visible; }
+  a.item:hover, a.item:focus-visible { color: var(--hc, var(--accent)); transform: rotate(var(--r)) scale(1.03); }
+  a.item:focus-visible { outline: 1px dashed currentColor; outline-offset: 4px; }
+  .item-text {
+    font-family: var(--font, var(--font-body));
+    font-size: calc(var(--size, 1.4) * 1cqw);
+    line-height: 1.35;
+  }
+  .item-text :global(a) { color: inherit; }
+  .item-image :global(img) { width: 100%; height: auto; box-shadow: 0 0.6cqw 2cqw rgba(0,0,0,.5); }
+
+  @media (max-width: 700px) {
+    .canvas { aspect-ratio: var(--m-aspect, var(--aspect, 16/9)); }
+    .item {
+      left: var(--mx, var(--x)); top: var(--my, var(--y)); width: var(--mw, var(--w));
+      transform: rotate(var(--mr, var(--r)));
+    }
+    .item-text { font-size: max(calc(var(--size, 1.4) * 1cqw), 0.85rem); }
+    .m-hidden { display: none; }
+
+    /* stack: un-pinned items flow in a column over the background */
+    .m-stack {
+      aspect-ratio: auto; height: auto; min-height: 70svh;
+      display: flex; flex-direction: column; align-items: flex-start; gap: 2.5rem;
+      padding: 22vw var(--pad) 3rem;
+    }
+    .m-stack.viewport { min-height: calc(100svh - var(--header-h)); justify-content: center; }
+    .m-stack .item:not(.pinned) {
+      position: relative; left: auto; top: auto;
+      width: var(--mw, min(85%, calc(var(--w) * 2.2)));
+      order: var(--order);
+    }
+    .m-stack .item-text:not(.pinned) { font-size: max(calc(var(--size, 1.4) * 2.4cqw), 1rem); }
+  }
+</style>

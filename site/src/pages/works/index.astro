@@ -1,0 +1,16 @@
+---
+import Base from '../../layouts/Base.astro';
+import ProjectGrid from '../../components/ProjectGrid.astro';
+import { getProjects, getTags, url } from '../../lib/content';
+const projects = await getProjects();
+const tags = await getTags();
+---
+<Base title="Works">
+  <div class="wrap wide page-head flow">
+    <h1>Works</h1>
+    <ul class="chips" aria-label="Collections">
+      {tags.map((t) => <li><a href={url.tag(t.id)}>{t.data.title}</a></li>)}
+    </ul>
+    <ProjectGrid projects={projects} />
+  </div>
+</Base>

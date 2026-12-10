@@ -1,0 +1,27 @@
+---
+// Rows of thumbnails (pieces), as on the old collection pages.
+import { Image } from 'astro:assets';
+import { url, type Piece } from '../lib/content';
+interface Props { pieces: Piece[]; heading?: string }
+const { pieces, heading } = Astro.props;
+---
+{pieces.length > 0 && (
+  <section class="wrap">
+    {heading && <h2 class="label rows-heading">{heading}</h2>}
+    <ul class="rows">
+      {pieces.map((p) => (
+        <li>
+          <a class="row gray" href={url.piece(p)}>
+            {p.data.thumbnail ? <Image src={p.data.thumbnail} alt="" widths={[300, 600]} sizes="9rem" /> : <span />}
+            <div>
+              <h3>{p.data.title}</h3>
+              {p.data.excerpt && <p>{p.data.excerpt}</p>}
+              {p.data.year && <p class="label">{p.data.year}</p>}
+            </div>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+)}
+<style>.rows-heading { margin-bottom: 1rem; }</style>

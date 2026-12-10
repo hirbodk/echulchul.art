@@ -1,0 +1,20 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import { getPeople, url } from '../../lib/content';
+const people = await getPeople();
+---
+<Base title="People">
+  <div class="wrap wide page-head flow">
+    <h1>People</h1>
+    <div class="work-grid">
+      {people.map((p) => (
+        <a class="work-card gray" href={url.person(p.id)}>
+          {p.data.photo && <Image src={p.data.photo} alt="" widths={[400, 800]} sizes="(max-width: 700px) 100vw, 33vw" style="aspect-ratio:4/5" />}
+          <h3>{p.data.title}</h3>
+          {p.data.role && <p class="label">{p.data.role}</p>}
+        </a>
+      ))}
+    </div>
+  </div>
+</Base>

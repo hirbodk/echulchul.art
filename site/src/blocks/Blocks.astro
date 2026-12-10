@@ -1,0 +1,45 @@
+---
+// Renders a page's block list. New block type: add a component and a case here.
+import type { Block } from '../lib/blocks-schema';
+import Canvas from './Canvas.astro';
+import Text from './Text.astro';
+import Title, { type TitleMeta } from './Title.astro';
+import ImageBlock from './Image.astro';
+import Gallery from './Gallery.astro';
+import Video from './Video.astro';
+import Audio from './Audio.astro';
+import Credits from './Credits.astro';
+import Sketch from './Sketch.astro';
+import Embed from './Embed.astro';
+import Slides from './Slides.astro';
+
+interface Props {
+  blocks: Block[];
+  meta: TitleMeta;
+}
+const { blocks, meta } = Astro.props;
+---
+<div class="blocks flow">
+  {blocks.map((block, i) => {
+    switch (block.type) {
+      case 'canvas': return <Canvas block={block} first={i === 0} />;
+      case 'text': return <Text block={block} />;
+      case 'title': return <Title block={block} meta={meta} />;
+      case 'image': return <ImageBlock block={block} />;
+      case 'gallery': return <Gallery block={block} />;
+      case 'video': return <Video block={block} />;
+      case 'audio': return <Audio block={block} />;
+      case 'credits': return <Credits block={block} />;
+      case 'sketch': return <Sketch block={block} />;
+      case 'slides': return <Slides block={block} meta={meta} />;
+      case 'embed': return <Embed block={block} />;
+    }
+  })}
+</div>
+
+<style>
+  /* a canvas at the very top sits flush under the header */
+  .blocks > :global(:is(.canvas, .slides):first-child) { margin-top: 0; }
+  /* slides sit flush against each other and against a canvas */
+  .blocks > :global(.slides + .slides) { margin-top: 0; }
+</style>

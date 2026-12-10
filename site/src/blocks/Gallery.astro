@@ -1,0 +1,31 @@
+---
+import { Image, getImage } from 'astro:assets';
+import type { Block } from '../lib/blocks-schema';
+interface Props { block: Extract<Block, { type: 'gallery' }> }
+const { block } = Astro.props;
+const gid = `g${Math.random().toString(36).slice(2, 8)}`;
+const images = await Promise.all(
+  block.images.map(async (im) => ({ ...im, full: (await getImage({ src: im.image, width: 2400 })).src })),
+);
+const grid = block.layout === 'grid';
+---
+<div class:list={['wrap', grid ? 'wide' : 'normal', 'gallery', block.layout]}>
+  {images.map((im) => (
+    <figure>
+      <a href={im.full} class="glightbox gray" data-gallery={gid} data-description={im.caption}>
+        <Image src={im.image} alt={im.alt} widths={grid ? [400, 800] : [800, 1400, 2000]}
+          sizes={grid ? '(max-width: 700px) 100vw, 33vw' : '(max-width: 900px) 100vw, 860px'} />
+      </a>
+      {im.caption && <figcaption class="label">{im.caption}</figcaption>}
+    </figure>
+  ))}
+</div>
+<script>import '../lib/lightbox';</script>
+
+<style>
+  .gallery img { width: 100%; height: auto; }
+  .column { display: flex; flex-direction: column; gap: 2.5rem; }
+  .grid { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr)); }
+  .grid img { aspect-ratio: 1; object-fit: cover; }
+  figcaption { margin-top: .5rem; }
+</style>

@@ -1,0 +1,33 @@
+---
+import type { Block } from '../lib/blocks-schema';
+export interface TitleMeta {
+  title: string;
+  year?: number;
+  people?: { id: string; title: string }[];
+  project?: { id: string; title: string };
+  tags?: { id: string; title: string }[];
+}
+interface Props { block: Extract<Block, { type: 'title' }>; meta: TitleMeta }
+const { block, meta } = Astro.props;
+---
+<header class="wrap page-title">
+  {meta.project && <a class="label" href={`/works/${meta.project.id}`}>{meta.project.title}</a>}
+  <h1>{block.text ?? meta.title}</h1>
+  {(meta.year || meta.people?.length) && (
+    <p class="label meta">
+      {meta.people?.map((p, i) => <>{i > 0 && ', '}<a href={`/people/${p.id}`}>{p.title}</a></>)}
+      {meta.year && meta.people?.length ? ' · ' : ''}{meta.year}
+    </p>
+  )}
+  {meta.tags?.length ? (
+    <ul class="chips">{meta.tags.map((t) => <li><a href={`/collections/${t.id}`}>{t.title}</a></li>)}</ul>
+  ) : null}
+</header>
+
+<style>
+  .page-title { padding-top: 3.5rem; }
+  .page-title > * + * { margin-top: .9rem; }
+  .meta a { color: var(--fg-dim); }
+  .meta a:hover { color: var(--accent); }
+  a.label { text-decoration: none; color: var(--accent-2); }
+</style>

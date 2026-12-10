@@ -1,0 +1,11 @@
+<!-- PLACEHOLDER lettering: replace with a traced hand-drawn SVG (Inkscape → Trace Bitmap). Keep fill="currentColor". -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 342 120">
+  <defs>
+    <filter id="scratch-xatoxal" x="-5%" y="-20%" width="110%" height="140%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7"/>
+      <feDisplacementMap in="SourceGraphic" scale="5"/>
+    </filter>
+  </defs>
+  <text x="10" y="88" fill="currentColor" textLength="322" lengthAdjust="spacingAndGlyphs"
+        style="font-family: var(--font-hand), cursive; font-size: 104px" filter="url(#scratch-xatoxal)">xatoxal</text>
+</svg>

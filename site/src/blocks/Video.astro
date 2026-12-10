@@ -1,0 +1,40 @@
+---
+import type { Block } from '../lib/blocks-schema';
+interface Props { block: Extract<Block, { type: 'video' }> }
+const { block } = Astro.props;
+
+function embedOf(url: string): { src: string; host: string } | null {
+  const vimeo = url.match(/vimeo\.com\/(?:video\/)?(\d+)/);
+  if (vimeo) return { src: `https://player.vimeo.com/video/${vimeo[1]}?dnt=1&autoplay=1`, host: 'Vimeo' };
+  const yt = url.match(/(?:youtu\.be\/|v=|embed\/)([\w-]{11})/);
+  if (yt) return { src: `https://www.youtube-nocookie.com/embed/${yt[1]}?autoplay=1`, host: 'YouTube' };
+  return null;
+}
+const embed = embedOf(block.url);
+const poster = block.poster?.src;
+---
+<figure class="wrap wide video">
+  {embed ? (
+    <button class="frame facade" style={`aspect-ratio:${block.aspect};${poster ? `background-image:url(${poster})` : ''}`}
+      data-embed-src={embed.src} data-embed-title={block.title ?? 'Video'}>
+      <span class="play" aria-hidden="true">▶</span>
+      <span class="label">play {block.title ? `“${block.title}” ` : ''}· loads from {embed.host}</span>
+    </button>
+  ) : (
+    <video class="frame" src={block.url} poster={poster} controls preload="metadata" style={`aspect-ratio:${block.aspect}`}></video>
+  )}
+  {block.title && <figcaption class="label">{block.title}</figcaption>}
+</figure>
+<script>import '../lib/embeds';</script>
+
+<style>
+  .frame { width: 100%; border: 0; display: block; background: var(--bg-2); }
+  .facade {
+    cursor: pointer; color: var(--fg); background-size: cover; background-position: center;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem;
+    border: 1px solid var(--border);
+  }
+  .play { font-size: 2.5rem; color: var(--accent); transition: transform .2s; }
+  .facade:hover .play { transform: scale(1.15); }
+  figcaption { margin-top: .6rem; }
+</style>

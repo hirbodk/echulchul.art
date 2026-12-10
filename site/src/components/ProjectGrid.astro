@@ -1,0 +1,15 @@
+---
+import { Image } from 'astro:assets';
+import { url, type Project } from '../lib/content';
+interface Props { projects: Project[] }
+const { projects } = Astro.props;
+---
+<div class="work-grid">
+  {projects.map((p) => (
+    <a class="work-card gray" href={url.project(p.id)}>
+      {p.data.cover && <Image src={p.data.cover} alt="" widths={[400, 800, 1200]} sizes="(max-width: 700px) 100vw, 33vw" />}
+      <h3>{p.data.title}</h3>
+      <p>{[p.data.year, p.data.summary].filter(Boolean).join(' · ')}</p>
+    </a>
+  ))}
+</div>

@@ -1,0 +1,37 @@
+<!doctype html>
+<!-- Sample sketch. Each sketch is a self-contained folder; it runs in <iframe sandbox="allow-scripts">. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>html, body { margin: 0; height: 100%; background: #0a0a08; overflow: hidden; } canvas { display: block; }</style>
+  <script src="../lib/p5.min.js"></script>
+</head>
+<body>
+<script>
+  let pts = [];
+  const N = 900;
+  function setup() {
+    createCanvas(windowWidth, windowHeight);
+    for (let i = 0; i < N; i++) pts.push(createVector(random(width), random(height)));
+    background(10, 10, 8);
+    noStroke();
+  }
+  function draw() {
+    background(10, 10, 8, 22);
+    const t = frameCount * 0.002;
+    for (const p of pts) {
+      const a = noise(p.x * 0.0025, p.y * 0.0025, t) * TWO_PI * 2;
+      const d = dist(p.x, p.y, mouseX, mouseY);
+      const push = d < 120 ? (120 - d) / 40 : 0;
+      p.x += cos(a) * 0.9 + (p.x - mouseX) / (d + 1) * push;
+      p.y += sin(a) * 0.9 + (p.y - mouseY) / (d + 1) * push;
+      if (p.x < 0 || p.x > width || p.y < 0 || p.y > height) p.set(random(width), random(height));
+      fill(216, 200, 165, 220);
+      circle(p.x, p.y, 2.4);
+    }
+  }
+  function windowResized() { resizeCanvas(windowWidth, windowHeight); background(10, 10, 8); }
+</script>
+</body>
+</html>

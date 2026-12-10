@@ -1,0 +1,25 @@
+---
+import Base from '../../layouts/Base.astro';
+import ProjectGrid from '../../components/ProjectGrid.astro';
+import { getTags, projectsOfTag, url } from '../../lib/content';
+
+export async function getStaticPaths() {
+  return (await getTags()).map((tag) => ({ params: { tag: tag.id }, props: { tag } }));
+}
+const { tag } = Astro.props;
+const projects = await projectsOfTag(tag.id);
+const tags = await getTags();
+---
+<Base title={tag.data.title}>
+  <div class="wrap wide page-head flow">
+    <div>
+      <a class="label" href="/works">Works</a>
+      <h1>{tag.data.title}</h1>
+      {tag.data.description && <p>{tag.data.description}</p>}
+    </div>
+    <ul class="chips" aria-label="Collections">
+      {tags.map((t) => <li><a href={url.tag(t.id)} aria-current={t.id === tag.id ? 'page' : undefined}>{t.data.title}</a></li>)}
+    </ul>
+    <ProjectGrid projects={projects} />
+  </div>
+</Base>

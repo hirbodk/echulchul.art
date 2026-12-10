@@ -1,0 +1,7 @@
+---
+// Raw HTML. Trusted content only.
+import type { Block } from '../lib/blocks-schema';
+interface Props { block: Extract<Block, { type: 'embed' }> }
+const { block } = Astro.props;
+---
+<div class="wrap embed" set:html={block.html} />

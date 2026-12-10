@@ -1,0 +1,113 @@
+---
+// Full-screen slides: each slide fills the screen; scrolling settles on the next one.
+// Layouts: full (one photo, optional text on it), split (two photos), text (text panel + photo).
+import { Image } from 'astro:assets';
+import type { Block } from '../lib/blocks-schema';
+import type { TitleMeta } from './Title.astro';
+import { md } from '../lib/content';
+
+type SlidesBlock = Extract<Block, { type: 'slides' }>;
+type Photo = { image: ImageMetadata; alt: string; fit: 'cover' | 'contain'; focus: string };
+interface Props { block: SlidesBlock; meta: TitleMeta }
+const { block, meta } = Astro.props;
+---
+<section class:list={['slides', { snap: block.snap }]}>
+  {block.items.map((s) => {
+    const pic = (p: Photo, sizes: string) => (
+      <Image class={`fit-${p.fit}`} src={p.image} alt={p.alt} widths={[640, 1024, 1600, 2400]} sizes={sizes}
+        style={`object-position:${p.focus}`} />
+    );
+    if (s.layout === 'full') return (
+      <div class="slide full">
+        {pic(s, '100vw')}
+        {s.dim > 0 && <div class="dim" style={`opacity:${s.dim}`}></div>}
+        {s.text && (
+          <div class:list={['overlay', s.textPosition]} style={s.textColor ? `color:${s.textColor}` : undefined}
+            set:html={md(s.text)} />
+        )}
+      </div>
+    );
+    if (s.layout === 'split') return (
+      <div class="slide split">
+        {s.images.map((p) => <div class="half">{pic(p, '(max-width: 700px) 100vw, 50vw')}</div>)}
+      </div>
+    );
+    return (
+      <div class:list={['slide', 'text', `text-${s.side}`]}>
+        <div class="panel" style={s.textColor ? `--panel-color:${s.textColor}` : undefined}>
+          {s.title && (
+            <header>
+              <h1>{meta.title}</h1>
+              {(meta.year || meta.people?.length) && (
+                <p class="label">
+                  {meta.people?.map((p, i) => <>{i > 0 && ', '}<a href={`/people/${p.id}`}>{p.title}</a></>)}
+                  {meta.year && meta.people?.length ? ' · ' : ''}{meta.year}
+                </p>
+              )}
+            </header>
+          )}
+          <div class="prose" set:html={md(s.text)} />
+        </div>
+        <div class="half">{pic(s, '(max-width: 700px) 100vw, 50vw')}</div>
+      </div>
+    );
+  })}
+</section>
+
+<style>
+  :global(html:has(.slides.snap)) {
+    scroll-snap-type: y proximity;
+    scroll-padding-top: var(--header-h);
+  }
+  .slides { width: 100%; }
+  .slide {
+    --h: calc(100svh - var(--header-h));
+    position: relative;
+    height: var(--h);
+    overflow: hidden;
+    background: #000;
+    scroll-snap-align: start;
+  }
+  .slide :global(img) { width: 100%; height: 100%; display: block; }
+  .slide :global(img.fit-cover) { object-fit: cover; }
+  .slide :global(img.fit-contain) { object-fit: contain; }
+
+  .dim { position: absolute; inset: 0; background: #000; pointer-events: none; }
+
+  .overlay {
+    position: absolute; max-width: min(34rem, 80%); padding: var(--pad);
+    color: var(--fg); font-family: var(--font-display); font-size: clamp(1.3rem, 2.4vw, 2.2rem); line-height: 1.3;
+    text-shadow: 0 1px 12px rgba(0, 0, 0, .6);
+  }
+  .overlay :global(p + p) { margin-top: .8em; }
+  .top-left { top: 0; left: 0; }
+  .top-right { top: 0; right: 0; text-align: right; }
+  .bottom-left { bottom: 0; left: 0; }
+  .bottom-right { bottom: 0; right: 0; text-align: right; }
+  .center { top: 50%; left: 50%; transform: translate(-50%, -50%); text-align: center; }
+
+  .split, .text { display: grid; grid-template-columns: 1fr 1fr; }
+  .half { height: var(--h); overflow: hidden; }
+  .text-right .panel { order: 2; }
+
+  .panel {
+    height: var(--h); overflow-y: auto;
+    padding: clamp(2rem, 5vw, 4.5rem) var(--pad);
+    background: var(--bg); background-image: var(--grain);
+    color: var(--panel-color, var(--fg));
+    display: flex; flex-direction: column; gap: 1.6rem;
+  }
+  .panel header > * + * { margin-top: .8rem; }
+  .panel .label a { color: var(--fg-dim); }
+  .prose { font-size: 1.1rem; max-width: 34rem; }
+  .prose :global(p + p) { margin-top: 1em; }
+  .prose :global(strong) { font-family: var(--font-mono); font-weight: 400; font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; color: var(--fg-dim); }
+
+  /* phones: halves stack, each still a full screen; text panel takes the height it needs */
+  @media (max-width: 700px) {
+    .split, .text { display: block; height: auto; }
+    .half { scroll-snap-align: start; }
+    .panel { height: auto; overflow: visible; }
+    .text-right .panel { order: 0; }
+  }
+</style>

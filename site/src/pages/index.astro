@@ -1,0 +1,11 @@
+---
+import { getEntry } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Blocks from '../blocks/Blocks.astro';
+const page = (await getEntry('pages', 'home'))!;
+const { title, theme, header, blocks } = page.data;
+---
+<Base background={page.data.background} title={title} theme={theme} header={header}>
+  <h1 class="sr-only">echulchul</h1>
+  <Blocks blocks={blocks} meta={{ title }} />
+</Base>

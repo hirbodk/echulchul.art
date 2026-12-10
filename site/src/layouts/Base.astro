@@ -1,0 +1,68 @@
+---
+import { Font, Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import '../styles/theme.css';
+
+interface Props {
+  title: string;
+  description?: string;
+  theme?: 'dark' | 'collage';
+  header?: boolean;
+  /** full-screen photo behind the whole page */
+  background?: { image: ImageMetadata; dim: number; grayscale: boolean; blur: number };
+}
+const { title, description, theme = 'dark', header = true, background } = Astro.props;
+const bgFilter = [background?.blur ? `blur(${background.blur}px)` : '', background?.grayscale ? 'grayscale(100%)' : '']
+  .filter(Boolean).join(' ');
+const fullTitle = title === 'echulchul' ? 'echulchul' : `${title} · echulchul`;
+const path = Astro.url.pathname;
+const nav = [
+  { href: '/works', label: 'Works' },
+  { href: '/people', label: 'People' },
+  { href: '/about', label: 'About' },
+];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    {description && <meta name="description" content={description} />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <Font cssVariable="--font-display" preload />
+    <Font cssVariable="--font-body" preload />
+    <Font cssVariable="--font-mono" />
+    <Font cssVariable="--font-hand" />
+  </head>
+  <body class:list={[`theme-${theme}`, { 'has-header': header, 'has-bg': background }]}>
+    {background && (
+      <div class="page-bg" aria-hidden="true">
+        <Image src={background.image} alt="" widths={[800, 1400, 2000, 2600]} sizes="100vw" loading="eager"
+          fetchpriority="high" style={bgFilter ? `filter:${bgFilter}` : undefined} />
+        <div class="page-bg-dim" style={`opacity:${background.dim}`}></div>
+      </div>
+    )}
+    {header && (
+      <header class="site-header">
+        <a class="site-title" href="/">echulchul</a>
+        <nav class="site-nav" aria-label="Main">
+          <ul>
+            {nav.map((n) => (
+              <li><a href={n.href} aria-current={path.startsWith(n.href) ? 'page' : undefined}>{n.label}</a></li>
+            ))}
+          </ul>
+        </nav>
+      </header>
+    )}
+    <main>
+      <slot />
+    </main>
+    {header && (
+      <footer class="site-footer label">
+        <span>echulchul · Berlin</span>
+        <span>hello [at] echulchul [dot] art</span>
+      </footer>
+    )}
+  </body>
+</html>

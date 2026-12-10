@@ -1,0 +1,18 @@
+---
+// Standalone pages (about, …) from src/content/pages/
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Blocks from '../blocks/Blocks.astro';
+
+export async function getStaticPaths() {
+  const pages = await getCollection('pages', (p) => p.id !== 'home');
+  return pages.map((page) => ({ params: { page: page.id }, props: { page } }));
+}
+const { page } = Astro.props;
+const { title, theme, header, blocks } = page.data;
+const hasTitle = blocks.some((b) => b.type === 'title');
+---
+<Base background={page.data.background} title={title} theme={theme} header={header}>
+  {!hasTitle && <h1 class="sr-only">{title}</h1>}
+  <Blocks blocks={blocks} meta={{ title }} />
+</Base>

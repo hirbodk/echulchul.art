@@ -1,0 +1,36 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Blocks from '../../../blocks/Blocks.astro';
+import { getPieces, piecesOf, named, url } from '../../../lib/content';
+import { getEntry } from 'astro:content';
+
+export async function getStaticPaths() {
+  return (await getPieces()).map((piece) => ({
+    params: { project: piece.data.project.id, piece: piece.id },
+    props: { piece },
+  }));
+}
+const { piece } = Astro.props;
+const { title, year, excerpt, blocks } = piece.data;
+const project = (await getEntry(piece.data.project))!;
+const people = await named('people', piece.data.artists);
+const siblings = await piecesOf(project.id);
+const i = siblings.findIndex((p) => p.id === piece.id);
+const prev = siblings[i - 1];
+const next = siblings[i + 1];
+const hasTitle = blocks.some((b) => b.type === 'title');
+---
+<Base background={piece.data.background} title={title} description={excerpt}>
+  {!hasTitle && <h1 class="sr-only">{title}</h1>}
+  <Blocks blocks={blocks} meta={{ title, year, people, project: { id: project.id, title: project.data.title } }} />
+  <nav class="wrap pager label" aria-label="More from this project">
+    {prev ? <a href={url.piece(prev)}>← {prev.data.title}</a> : <span />}
+    <a href={url.project(project.id)}>{project.data.title}</a>
+    {next ? <a href={url.piece(next)}>{next.data.title} →</a> : <span />}
+  </nav>
+</Base>
+<style>
+  .pager { margin-top: 5rem; display: flex; justify-content: space-between; gap: 1rem; border-top: 1px solid var(--border); padding-top: 1.5rem; }
+  .pager a { color: var(--fg-dim); text-decoration: none; }
+  .pager a:hover { color: var(--accent); }
+</style>

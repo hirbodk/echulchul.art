@@ -1,0 +1,52 @@
+---
+// Interactive HTML/p5.js piece in a sandboxed iframe. Loads when scrolled into view.
+import { Image } from 'astro:assets';
+import type { Block } from '../lib/blocks-schema';
+interface Props { block: Extract<Block, { type: 'sketch' }> }
+const { block } = Astro.props;
+---
+<figure class="wrap wide sketch">
+  <div class="stage" style={`aspect-ratio:${block.aspect}`}
+    data-sketch-src={`/sketches/${block.src}/index.html`} data-sketch-title={block.title} data-phone={block.phone}>
+    {block.still && <Image class="still" src={block.still} alt="" widths={[800, 1400]} sizes="(max-width: 1200px) 100vw, 1200px" />}
+    <button class="run label" hidden>run sketch</button>
+  </div>
+  <figcaption class="label">{block.title}</figcaption>
+</figure>
+
+<script>
+  const phone = matchMedia('(max-width: 700px)').matches;
+  const start = (stage: HTMLElement) => {
+    if (stage.querySelector('iframe')) return;
+    const f = document.createElement('iframe');
+    f.src = stage.dataset.sketchSrc!;
+    f.title = stage.dataset.sketchTitle ?? 'Sketch';
+    f.setAttribute('sandbox', 'allow-scripts');
+    f.addEventListener('load', () => stage.classList.add('live'));
+    stage.append(f);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { start(e.target as HTMLElement); io.unobserve(e.target); }
+  }, { rootMargin: '200px' });
+  document.querySelectorAll<HTMLElement>('[data-sketch-src]').forEach((stage) => {
+    if (phone && stage.dataset.phone === 'still') {
+      const btn = stage.querySelector<HTMLButtonElement>('.run')!;
+      btn.hidden = false;
+      btn.addEventListener('click', () => { btn.remove(); start(stage); }, { once: true });
+    } else io.observe(stage);
+  });
+</script>
+
+<style>
+  .stage { position: relative; width: 100%; background: var(--bg-2); overflow: hidden; }
+  .stage :global(iframe), .stage :global(.still) {
+    position: absolute; inset: 0; width: 100%; height: 100%; border: 0; object-fit: cover;
+  }
+  .stage :global(iframe) { opacity: 0; transition: opacity .8s; }
+  .stage:global(.live) :global(iframe) { opacity: 1; }
+  .run {
+    position: absolute; inset: auto 1rem 1rem auto; z-index: 2; cursor: pointer;
+    background: rgba(10,10,8,.8); color: var(--accent); border: 1px solid var(--accent-2); padding: .5rem .9rem;
+  }
+  figcaption { margin-top: .6rem; }
+</style>

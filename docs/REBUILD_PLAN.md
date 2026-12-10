@@ -1,0 +1,178 @@
+# echulchul.art rebuild — plan
+
+Living document. Rough sketch first; each step gets its details filled in when we reach it.
+Source brief: the handover doc (copy it to `docs/handover.md` for reference).
+
+## Ground rules
+
+- **Same repo, isolated folders.** New work lives in `site/`, `admin/`, `migration/`, `docs/`. Django files on `main` are not deleted or moved until cutover (the server `git pull`s `main`).
+- **Old site stays live** until cutover. No changes to the production server, DNS or database without asking first.
+- **Real content = live production data** (MySQL on Namecheap). Pulled in Phase 4, not before.
+- Show results early, iterate by eye.
+
+## Overall sketch
+
+```
+ Phase 0  Setup ──► Phase 1  Decisions ──► Phase 2  Prototype ──► Phase 3  Staging preview
+                                                  │                        │
+                                                  ▼                        ▼
+                                           Phase 4  Admin v1 ──► Phase 5  Migration (live data)
+                                                                           │
+                                                                           ▼
+                                          Phase 6  Content review ──► Phase 7  Cutover ──► Phase 8  Cleanup ──► Phase 9  v2
+```
+
+| # | Phase | Outcome | Status |
+|---|---|---|---|
+| 0 | Setup | Folders, `.gitignore`, docs in place | ☑ |
+| 1 | Decisions | Q4 URLs, Q5 structure, first lean on Q2/Q3 | ☑ |
+| 2 | Prototype | Astro site running locally with sample content, blocks, canvas, sketch | ◐ first pass built, review by eye |
+| 3 | Staging preview | Prototype viewable online, old site untouched | ☐ |
+| 4 | Admin v1 | Local editor: pages, blocks, images, canvas drag, Publish | ☐ |
+| 5 | Migration | Live Wagtail content + WordPress images exported to new format, redirects | ☐ |
+| 6 | Content review | Content checked/filled on staging; decide migrate vs. fresh per item | ☐ |
+| 7 | Cutover | New site serves echulchul.art, rollback ready | ☐ |
+| 8 | Cleanup & security | Old Wagtail/WordPress/DB removed, Django code deleted from `main` | ☐ |
+| 9 | v2 | Events, lettering library, animations, … | ☐ |
+
+---
+
+## Phase 0 — Setup
+
+- [x] Create `site/`, `docs/` (others when needed)
+- [x] Extend `.gitignore` (`node_modules/`, `dist/`, `.astro/`, `.DS_Store`)
+- [x] Copy handover into `docs/handover.md`
+- [x] Check Node version locally
+
+_Details: TBD_
+
+## Phase 1 — Decisions (short session, before building)
+
+- [x] **Q5 content structure:** Project → Piece. Collections become optional tags (a project can have several).
+- [x] **Q4 URL structure:** flat. `/works/<project>`, `/works/<project>/<piece>`, `/people/<slug>`, `/about`, `/collections/<tag>` (a list page per tag).
+- [x] **Q2 navigation:** Works, People, About (+ Events in v2). SVG vs. plain type judged by eye in the prototype.
+- [x] **Q3 design:** prototype the home page in **both** directions (current dark theme + canvases, and Katya-style collage), pick by eye.
+- [x] Astro side: flat content collections linked by `reference()` (follows from Q5).
+
+Resulting content model:
+
+```
+people/<slug>/index.md        title, role, photo, bio
+collections/<slug>.md         title, description            (tags; optional pages)
+projects/<slug>/index.md      title, people[], collections[], year, cover, blocks[]
+pieces/<slug>/index.md        title, project, artists[], year, thumbnail, template, blocks[]
+pages/home.md, about.md
+```
+
+Reverse lists (a person's projects/pieces, a collection's projects) are computed at build time.
+
+## Phase 2 — Prototype
+
+Run it: `npm --prefix site run dev` → http://localhost:4321
+
+Notes from the first pass:
+- Astro 7.5, Node ≥ 22. Deps: astro, sharp (images), marked (Markdown in blocks), glightbox. p5 vendored in `site/public/sketches/lib/`.
+- Fonts are self-hosted at build (no Google requests from visitors, GDPR-friendly).
+- Vimeo/YouTube/SoundCloud load only after a click (no third-party tracking on page view).
+- Lettering: `site/src/lettering/*.svg`, inlined so `currentColor` works. Current ones are **placeholders** (font + wobble filter) until real traced drawings exist.
+- Every front-matter field is validated; a wrong person/project slug fails the build.
+- Sample content is marked SAMPLE; placeholder images are generated.
+- `slides` block (Katya-style project pages): each slide fills the screen and scrolling settles on the next. Layouts: `full` (one photo, optional text on it), `split` (two photos), `text` (text panel + photo, can hold the title/credits). Per photo: `fit: cover|contain`, `focus`. Phones: halves stack, each still full-screen. Demo: Opening Ritual.
+- Full-screen photos: a canvas with `aspect: viewport` fills the screen (home); any page (project, piece, about, home) can also set front matter `background: { image, dim, grayscale, blur }` for a fixed photo behind the whole page (demo: Night Garden).
+
+- [x] 2.1 Scaffold Astro in `site/`, theme tokens from current design (colours, 3 fonts, grain, grayscale-until-hover)
+- [x] 2.2 Content schemas (people, collections, projects, pieces, pages) with `reference()` validation
+- [x] 2.3 Sample content: 1 collection, 2 people, 2–3 pieces, about page, placeholder images
+- [x] 2.4 Page layouts + navigation
+- [x] 2.5 Core blocks: `text`, `image`, `gallery` (+ GLightbox), `credits`, `video`, `audio`
+- [x] 2.6 `canvas` block on the home page, placeholder SVG lettering, positions edited in YAML, mobile `scale | stack`. Build the home page in **two variants** (dark literary / Katya collage) to compare
+- [x] 2.7 `sketch` block with a p5.js demo (sandboxed iframe, lazy, still fallback)
+- [ ] 2.8 Review rounds by eye with Hiri
+
+_Details: TBD_
+
+## Phase 3 — Staging preview (old site stays live)
+
+Options (decide here):
+- **A. Cloudflare Pages preview URL** (`*.pages.dev`): connect repo, root dir `site/`. No DNS or server change. Free.
+- **B. Namecheap subdomain** (e.g. `new.echulchul.art`): static folder in cPanel, upload `dist/`. Touches cPanel (ask first).
+
+Either way: `noindex` meta / `robots.txt` on staging so search engines don't index it.
+The choice here usually decides Q1 (final host) too.
+
+_Details: TBD_
+
+## Phase 4 — Admin v1
+
+- [ ] 4.1 Tech choice (Q9): separate small Node server on `127.0.0.1` vs. Astro dev integration
+- [ ] 4.2 Project list + "New" (type + template)
+- [ ] 4.3 Page editor: front matter fields, block list (add / reorder / delete)
+- [ ] 4.4 Image import: drag-and-drop, bulk add, titles from filenames, resize with sharp (Q10)
+- [ ] 4.5 Canvas editor (Moveable.js): move / resize / rotate, desktop ↔ phone, lettering panel
+- [ ] 4.6 Live preview beside the editor
+- [ ] 4.7 Sync & Publish: pull on open, `pull --rebase` → commit → push, conflict display
+- [ ] 4.8 Second OS account setup (Q7)
+
+_Details: TBD_
+
+## Phase 5 — Migration (live data)
+
+- [ ] 5.1 Get a **production MySQL dump** + `media/` (ask before touching server)
+- [ ] 5.2 Load dump locally (MySQL or convert), point a local Django settings file at it
+- [ ] 5.3 Management command in `migration/`: walk page tree → `index.md` + front matter, M2M → slugs, StreamField → blocks, copy original images
+- [ ] 5.4 WordPress images: zip from legacy site → piece folders
+- [ ] 5.5 Redirects (old URL → new) in the chosen host's format
+- [ ] 5.6 Report (pages, missing images, unknown blocks) → decide migrate vs. start fresh (Q8)
+
+_Details: TBD_
+
+## Phase 6 — Content review
+
+- [ ] Fill / fix content through the admin, review on staging
+- [ ] Accessibility pass (alt / aria-labels on canvas items), mobile check
+
+_Details: TBD_
+
+## Phase 7 — Cutover
+
+Server checkout state (checked 2026-12-10, read-only): HEAD `fc0ea20` = GitHub = local. Not in git, only on the server:
+- `production.py`: `MEDIA_ROOT = '/home/echumggg/public_html/media/'` (live fix, uncommitted)
+- modified tracked logs / `.pyc` files; untracked uploads in `~/echulchul.art/media/` (copy these in Phase 5)
+- `stash@{0}` from July (old WIP on `ed35776`: trash setting, whitenoise, old hosts/paths), mostly superseded
+→ a `git pull` on the server is fine as long as our commits don't touch those files.
+
+- [ ] Final host decided (Q1); CI deploy working
+- [ ] Tag `wagtail-final` + final DB dump stored offline
+- [ ] Switch: Namecheap → replace Passenger lines in `public_html/.htaccess` with static files; or Cloudflare → point DNS
+- [ ] Verify: pages, redirects, HTTPS, headers
+- [ ] **Rollback plan** written and tested before switching
+
+_Details: TBD_
+
+## Phase 8 — Cleanup & security
+
+- [ ] Remove Wagtail app, `.env`, MySQL DB, cPanel Python app config
+- [ ] Delete or freeze `legacy.echulchul.art` (WordPress)
+- [ ] Delete Django code from `main` (history + tag keep it)
+- [ ] 2FA on GitHub / Namecheap / Cloudflare; security headers; checklist from handover §6
+
+_Details: TBD_
+
+## Phase 9 — v2
+
+Events (+ `.ics`), more blocks, lettering library, stroke-draw animation, sketch backgrounds, audio-reactive pages, admin as desktop app.
+
+---
+
+## Decisions log
+
+| Date | Decision |
+|---|---|
+| 2026-12-10 | Same repo, new work in isolated folders; Django untouched on `main` until cutover |
+| 2026-12-10 | Real content = live production data; migration handled later (Phase 5) |
+| 2026-12-10 | Prototype previewed on a staging URL/subdomain while old site stays live |
+| 2026-12-10 | Q5: Project → Piece; collections are tags |
+| 2026-12-10 | Q4: flat URLs under `/works/` |
+| 2026-12-10 | Q2: nav = Works, People, About (+ Events v2) |
+| 2026-12-10 | Q3: prototype home in both directions, choose by eye |
+| 2026-12-10 | Q3 chosen: **variant A** (dark literary theme + canvases). Optional full-screen page background photos, Katya-style, per page |

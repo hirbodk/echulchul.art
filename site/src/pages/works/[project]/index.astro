@@ -1,0 +1,22 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Blocks from '../../../blocks/Blocks.astro';
+import WorkRows from '../../../components/WorkRows.astro';
+import { getProjects, piecesOf, named } from '../../../lib/content';
+
+export async function getStaticPaths() {
+  return (await getProjects()).map((project) => ({ params: { project: project.id }, props: { project } }));
+}
+const { project } = Astro.props;
+const { title, year, summary, blocks } = project.data;
+const people = await named('people', project.data.people);
+const tags = await named('collections', project.data.collections);
+const pieces = await piecesOf(project.id);
+const hasTitle = blocks.some((b) => b.type === 'title');
+---
+<Base background={project.data.background} title={title} description={summary}>
+  {!hasTitle && <h1 class="sr-only">{title}</h1>}
+  <Blocks blocks={blocks} meta={{ title, year, people, tags }} />
+  <div class="after-blocks"><WorkRows pieces={pieces} heading="Pieces" /></div>
+</Base>
+<style>.after-blocks { margin-top: 4rem; }</style>
