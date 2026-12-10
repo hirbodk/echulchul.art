@@ -7,6 +7,7 @@
 #   ~/deploy-new.sh --force   always build
 set -euo pipefail
 export PATH=/opt/alt/alt-nodejs22/root/usr/bin:$PATH
+export NPM_CONFIG_UPDATE_NOTIFIER=false
 REPO=$HOME/echulchul-site
 OUT=$HOME/new.echulchul.art
 
