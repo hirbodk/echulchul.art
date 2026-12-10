@@ -29,7 +29,7 @@ Source brief: the handover doc (copy it to `docs/handover.md` for reference).
 | 2 | Prototype | Astro site running locally with sample content, blocks, canvas, sketch | ◐ first pass built, review by eye |
 | 3 | Staging preview | Prototype viewable online, old site untouched | ◐ live at new.echulchul.art (HTTP); HTTPS cert pending |
 | 4 | Admin v1 | Local editor: pages, blocks, images, canvas drag, Publish | ◐ built + tested; second OS account left |
-| 5 | Migration | Live Wagtail content + WordPress images exported to new format, redirects | ◐ Wagtail content migrated; WordPress images left |
+| 5 | Migration | Live Wagtail content + WordPress images exported to new format, redirects | ☑ done (old content complete) |
 | 6 | Content review | Content checked/filled on staging; decide migrate vs. fresh per item | ☐ |
 | 7 | Cutover | New site serves echulchul.art, rollback ready | ☐ |
 | 8 | Cleanup & security | Old Wagtail/WordPress/DB removed, Django code deleted from `main` | ☐ |
@@ -149,7 +149,7 @@ Mapping (`node migration/migrate.mjs`, re-runnable):
 - [x] 5.1 Production data + media (read-only)
 - [x] 5.3 Export script, report: 14 projects, 2 people, 95 photos, 0 missing, 0 unknown blocks
 - [x] 5.4 Redirects
-- [ ] 5.5 WordPress images from `legacy.echulchul.art` (which pieces do they belong to?)
+- [x] 5.5 WordPress images: not needed, Hiri confirmed the old content is complete (2026-12-10)
 - [ ] 5.6 Review: alt texts, summaries, years, bios (empty on the old site), home/about text (still SAMPLE)
 
 ## Phase 6 — Content review
