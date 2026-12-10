@@ -55,7 +55,8 @@ function prune(v) {
 
 // ───────────────────────── state ─────────────────────────
 
-const S = { schema: null, entries: {}, lettering: [], cur: null, dirty: false, open: new Set(), previewBase: '' };
+const S = { schema: null, entries: {}, lettering: [], cur: null, dirty: false, open: new Set(), previewBase: '',
+  expanded: new Set(JSON.parse(localStorage.getItem('admin.expanded') ?? '[]')) };
 export const state = S;
 
 export function markDirty() {
@@ -290,11 +291,18 @@ function variantForm(fld, obj, ctx) {
 
 // ───────────────────────── sidebar ─────────────────────────
 
+const saveExpanded = () => localStorage.setItem('admin.expanded', JSON.stringify([...S.expanded]));
+
 function renderSidebar() {
   const nav = document.getElementById('sidebar');
   nav.replaceChildren();
+  const projectIds = new Set((S.entries.projects ?? []).map((p) => p.id));
   for (const [name, def] of Object.entries(S.schema.collections)) {
-    nav.append(h('h3', {}, def.label, h('button', { title: `New in ${def.label}`, onclick: () => newDialog(name) }, '+')));
+    // pieces live inside their project; a Pieces section only appears for strays
+    const orphans = name === 'pieces' ? (S.entries.pieces ?? []).filter((x) => !projectIds.has(x.project)) : null;
+    if (orphans && !orphans.length) continue;
+    nav.append(h('h3', {}, orphans ? 'Pieces without a project' : def.label,
+      !orphans && h('button', { title: `New in ${def.label}`, onclick: () => newDialog(name) }, '+')));
     const ul = h('ul');
     const items = S.entries[name] ?? [];
     const link = (col, x, sub = false) => h('li', { class: sub ? 'sub' : '' }, h('a', {
@@ -302,12 +310,28 @@ function renderSidebar() {
     }, x.title));
     if (name === 'projects') {
       for (const p of items) {
-        ul.append(link('projects', p));
-        for (const pc of (S.entries.pieces ?? []).filter((x) => x.project === p.id)) ul.append(link('pieces', pc, true));
+        const pieces = (S.entries.pieces ?? []).filter((x) => x.project === p.id);
+        const open = S.expanded.has(p.id);
+        const li = link('projects', p);
+        const toggle = h('button', {
+          class: 'fold', title: open ? 'Hide pieces' : `Show ${pieces.length} piece${pieces.length === 1 ? '' : 's'}`,
+          'aria-expanded': String(open),
+          onclick: () => {
+            open ? S.expanded.delete(p.id) : S.expanded.add(p.id);
+            saveExpanded();
+            renderSidebar();
+          },
+        }, open ? '−' : '+');
+        li.classList.add('project');
+        li.prepend(toggle);
+        li.querySelector('a').append(h('span', { class: 'count' }, pieces.length));
+        ul.append(li);
+        if (open) {
+          for (const pc of pieces) ul.append(link('pieces', pc, true));
+          ul.append(h('li', { class: 'sub add' }, h('button', { onclick: () => newDialog('pieces', p.id) }, '+ new piece')));
+        }
       }
-    } else if (name === 'pieces') {
-      const orphans = items.filter((x) => !(S.entries.projects ?? []).some((p) => p.id === x.project));
-      if (!orphans.length) { nav.lastChild.append(h('span', { style: { textTransform: 'none', letterSpacing: 0 } }, '(under projects)')); }
+    } else if (orphans) {
       orphans.forEach((x) => ul.append(link('pieces', x)));
     } else items.forEach((x) => ul.append(link(name, x)));
     nav.append(ul);
@@ -429,6 +453,8 @@ async function openEntry(collection, id) {
   try {
     const e = await api(`/api/entry/${collection}/${id}`);
     S.cur = e; S.dirty = false;
+    // show the piece being edited: open its project in the tree
+    if (collection === 'pieces' && e.data.project && !S.expanded.has(e.data.project)) { S.expanded.add(e.data.project); saveExpanded(); }
     renderSidebar(); renderEditor();
     if (e.url) showPreview(e.url);
   } catch (err) { log(`Could not open: ${err.message}`, 'err'); }
@@ -442,9 +468,9 @@ window.addEventListener('hashchange', route);
 
 // ───────────────────────── new entry ─────────────────────────
 
-function newDialog(collection) {
+function newDialog(collection, project) {
   const def = S.schema.collections[collection];
-  const v = { title: '', template: collection === 'pieces' ? 'object' : 'empty', project: S.cur?.collection === 'projects' ? S.cur.id : '' };
+  const v = { title: '', template: collection === 'pieces' ? 'object' : 'empty', project: project ?? (S.cur?.collection === 'projects' ? S.cur.id : '') };
   const fields = [{ key: 'title', kind: 'string', label: 'title', required: true }];
   if (collection === 'pieces') fields.push({ key: 'project', kind: 'ref', collection: 'projects', label: 'project', required: true });
   if (def.blocks) fields.push({ key: 'template', kind: 'select', label: 'template', options: Object.keys(S.schema.templates) });

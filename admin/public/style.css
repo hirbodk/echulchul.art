@@ -118,3 +118,15 @@ dialog menu { display: flex; justify-content: flex-end; gap: .5rem; padding: 0; 
 .stage .it.auto::after { content: 'auto'; position: absolute; top: -1.1rem; left: 0; font-size: 10px; color: var(--accent); }
 .stage .it.hidden-m { opacity: .2; }
 .stage .it.sel { outline: none; }
+
+/* project ▸ pieces folding */
+.sidebar li.project { display: flex; align-items: center; gap: .15rem; }
+.sidebar li.project a { flex: 1; min-width: 0; display: flex; gap: .4rem; }
+.sidebar li.project .count { margin-left: auto; color: var(--dim); font-size: 11px; }
+.sidebar li.project a.active .count { color: #333; }
+.sidebar .fold { width: 1.2rem; height: 1.2rem; padding: 0; line-height: 1; font-size: 13px; border-color: transparent; background: none; color: var(--dim); flex: none; }
+.sidebar .fold:hover:not(:disabled) { border-color: var(--line); color: var(--fg); }
+.sidebar .fold:disabled { cursor: default; }
+.sidebar li.sub a { padding-left: 1.6rem; }
+.sidebar li.sub.add button { margin: .15rem 0 .35rem 1.6rem; padding: .05rem .5rem; font-size: 12px; color: var(--dim); background: none; border-style: dashed; }
+.sidebar li.sub.add button:hover { color: var(--fg); }
