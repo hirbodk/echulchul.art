@@ -1,6 +1,7 @@
 ---
 // Interactive HTML/p5.js piece in a sandboxed iframe. Loads when scrolled into view.
 import { Image } from 'astro:assets';
+import { widths, quality } from '../lib/images';
 import type { Block } from '../lib/blocks-schema';
 interface Props { block: Extract<Block, { type: 'sketch' }> }
 const { block } = Astro.props;
@@ -8,7 +9,7 @@ const { block } = Astro.props;
 <figure class="wrap wide sketch">
   <div class="stage" style={`aspect-ratio:${block.aspect}`}
     data-sketch-src={`/sketches/${block.src}/index.html`} data-sketch-title={block.title} data-phone={block.phone}>
-    {block.still && <Image class="still" src={block.still} alt="" widths={[800, 1400]} sizes="(max-width: 1200px) 100vw, 1200px" />}
+    {block.still && <Image class="still" src={block.still} alt="" widths={widths.content} quality={quality} sizes="(max-width: 1200px) 100vw, 1200px" />}
     <button class="run label" hidden>run sketch</button>
   </div>
   <figcaption class="label">{block.title}</figcaption>

@@ -1,14 +1,15 @@
 ---
 import { Image, getImage } from 'astro:assets';
+import { widths, quality } from '../lib/images';
 import type { Block } from '../lib/blocks-schema';
 interface Props { block: Extract<Block, { type: 'image' }> }
 const { block } = Astro.props;
-const full = await getImage({ src: block.image, width: 2400 });
+const full = await getImage({ src: block.image, width: 2400, quality });
 const wrap = block.width === 'full' ? '' : block.width === 'narrow' ? 'wrap narrow' : 'wrap wide';
 ---
 <figure class:list={[wrap, 'image-block']}>
   <a href={full.src} class="glightbox gray" data-description={block.caption}>
-    <Image src={block.image} alt={block.alt} widths={[600, 1000, 1600, 2400]}
+    <Image src={block.image} alt={block.alt} widths={widths.content} quality={quality}
       sizes={block.width === 'full' ? '100vw' : '(max-width: 1200px) 100vw, 1200px'} />
   </a>
   {block.caption && <figcaption class="label">{block.caption}</figcaption>}

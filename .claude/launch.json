@@ -23,6 +23,20 @@
       ],
       "port": 4322,
       "url": "http://127.0.0.1:4322"
+    },
+    {
+      "name": "site-built",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "site",
+        "run",
+        "preview",
+        "--",
+        "--port",
+        "4323"
+      ],
+      "port": 4323
     }
   ]
 }

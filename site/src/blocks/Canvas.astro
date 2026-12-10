@@ -1,6 +1,7 @@
 ---
 // Free canvas: a background with items placed by % of the canvas.
 import { Image } from 'astro:assets';
+import { widths, quality } from '../lib/images';
 import type { Block } from '../lib/blocks-schema';
 import { lettering } from '../lib/lettering';
 import { mdInline } from '../lib/content';
@@ -46,7 +47,7 @@ const rendered = items.map((item, i) => {
   {bg && (
     <div class:list={['canvas-bg', { gray: bg.grayscale }]} style={bg.color ? `background:${bg.color}` : undefined}>
       {bg.kind === 'image' && bg.image && (
-        <Image src={bg.image} alt="" widths={[800, 1400, 2000, 2600]} sizes="100vw"
+        <Image src={bg.image} alt="" widths={widths.screen} quality={quality} sizes="100vw"
           loading={first ? 'eager' : 'lazy'} fetchpriority={first ? 'high' : 'auto'} />
       )}
       {bg.kind === 'video' && bg.src && (
@@ -69,7 +70,7 @@ const rendered = items.map((item, i) => {
         role={!item.link && item.type === 'drawing' ? 'img' : undefined}>
         {item.type === 'drawing' && <Fragment set:html={lettering(item.src!)} />}
         {item.type === 'image' && item.image && (
-          <Image src={item.image} alt={item.link ? '' : (item.label ?? '')} widths={[400, 800, 1200]}
+          <Image src={item.image} alt={item.link ? '' : (item.label ?? '')} widths={widths.tile} quality={quality}
             sizes={`${item.width}vw`} />
         )}
         {item.type === 'text' && <span set:html={mdInline(item.text ?? '')} />}

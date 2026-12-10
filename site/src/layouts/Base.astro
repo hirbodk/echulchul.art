@@ -1,5 +1,6 @@
 ---
 import { Font, Image } from 'astro:assets';
+import { widths, quality } from '../lib/images';
 import type { ImageMetadata } from 'astro';
 import '../styles/theme.css';
 
@@ -33,15 +34,15 @@ const nav = [
     {description && <meta name="description" content={description} />}
     {noindex && <meta name="robots" content="noindex, nofollow" />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <Font cssVariable="--font-display" preload />
-    <Font cssVariable="--font-body" preload />
+    <Font cssVariable="--font-display" preload={[{ style: 'normal' }]} />
+    <Font cssVariable="--font-body" preload={[{ style: 'normal' }]} />
     <Font cssVariable="--font-mono" />
     <Font cssVariable="--font-hand" />
   </head>
   <body class:list={[`theme-${theme}`, { 'has-header': header, 'has-bg': background }]}>
     {background && (
       <div class="page-bg" aria-hidden="true">
-        <Image src={background.image} alt="" widths={[800, 1400, 2000, 2600]} sizes="100vw" loading="eager"
+        <Image src={background.image} alt="" widths={widths.screen} quality={quality} sizes="100vw" loading="eager"
           fetchpriority="high" style={bgFilter ? `filter:${bgFilter}` : undefined} />
         <div class="page-bg-dim" style={`opacity:${background.dim}`}></div>
       </div>

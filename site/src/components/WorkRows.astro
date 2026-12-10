@@ -1,6 +1,7 @@
 ---
 // Rows of thumbnails (pieces), as on the old collection pages.
 import { Image } from 'astro:assets';
+import { widths, quality } from '../lib/images';
 import { url, type Piece } from '../lib/content';
 interface Props { pieces: Piece[]; heading?: string }
 const { pieces, heading } = Astro.props;
@@ -12,7 +13,7 @@ const { pieces, heading } = Astro.props;
       {pieces.map((p) => (
         <li>
           <a class="row gray" href={url.piece(p)}>
-            {p.data.thumbnail ? <Image src={p.data.thumbnail} alt="" widths={[300, 600]} sizes="9rem" /> : <span />}
+            {p.data.thumbnail ? <Image src={p.data.thumbnail} alt="" widths={widths.thumb} quality={quality} sizes="9rem" /> : <span />}
             <div>
               <h3>{p.data.title}</h3>
               {p.data.excerpt && <p>{p.data.excerpt}</p>}

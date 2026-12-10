@@ -5,6 +5,7 @@ import { Image } from 'astro:assets';
 import type { Block } from '../lib/blocks-schema';
 import type { TitleMeta } from './Title.astro';
 import { md } from '../lib/content';
+import { widths, containSizes, quality } from '../lib/images';
 
 type SlidesBlock = Extract<Block, { type: 'slides' }>;
 type Photo = { image: ImageMetadata; alt: string; fit: 'cover' | 'contain'; focus: string };
@@ -13,13 +14,15 @@ const { block, meta } = Astro.props;
 ---
 <section class:list={['slides', { snap: block.snap }]}>
   {block.items.map((s) => {
-    const pic = (p: Photo, sizes: string) => (
-      <Image class={`fit-${p.fit}`} src={p.image} alt={p.alt} widths={[640, 1024, 1600, 2400]} sizes={sizes}
+    // share = part of the screen width the photo's box takes (1 = full, 0.5 = half)
+    const pic = (p: Photo, share: 1 | 0.5) => (
+      <Image class={`fit-${p.fit}`} src={p.image} alt={p.alt} widths={widths.screen} quality={quality}
+        sizes={p.fit === 'contain' ? containSizes(p.image, share) : share === 1 ? '100vw' : '(max-width: 700px) 100vw, 50vw'}
         style={`object-position:${p.focus}`} />
     );
     if (s.layout === 'full') return (
       <div class="slide full">
-        {pic(s, '100vw')}
+        {pic(s, 1)}
         {s.dim > 0 && <div class="dim" style={`opacity:${s.dim}`}></div>}
         {s.text && (
           <div class:list={['overlay', s.textPosition]} style={s.textColor ? `color:${s.textColor}` : undefined}
@@ -29,7 +32,7 @@ const { block, meta } = Astro.props;
     );
     if (s.layout === 'split') return (
       <div class="slide split">
-        {s.images.map((p) => <div class="half">{pic(p, '(max-width: 700px) 100vw, 50vw')}</div>)}
+        {s.images.map((p) => <div class="half">{pic(p, 0.5)}</div>)}
       </div>
     );
     return (
@@ -48,7 +51,7 @@ const { block, meta } = Astro.props;
           )}
           <div class="prose" set:html={md(s.text)} />
         </div>
-        <div class="half">{pic(s, '(max-width: 700px) 100vw, 50vw')}</div>
+        <div class="half">{pic(s, 0.5)}</div>
       </div>
     );
   })}
