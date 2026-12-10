@@ -178,7 +178,7 @@ _Details: TBD_
 ## Phase 8 — Cleanup & security
 
 - [ ] Remove Wagtail app, `.env`, MySQL DB, cPanel Python app config
-- [ ] Delete or freeze `legacy.echulchul.art` (WordPress)
+- [x] `legacy.echulchul.art` (WordPress) removed 2026-12-11: files, database `echumggg_wp550` + user, certificate, stale Softaculous record (copy in `~/softaculous-record-backup-2026-12-11`). No backup kept (old content already migrated). Subdomain entry itself: remove in cPanel → Domains
 - [ ] Delete Django code from `main` (history + tag keep it)
 - [ ] 2FA on GitHub / Namecheap / Cloudflare; security headers; checklist from handover §6
 
@@ -207,3 +207,4 @@ Events (+ `.ics`), more blocks, lettering library, stroke-draw animation, sketch
 | 2026-12-10 | Q10: images resized on import (2400 px, metadata stripped); responsive sizes at build |
 | 2026-12-10 | Migration: each old artwork → a project under Setayesh; Hirbod → hiri; Xatoxal kept; samples removed |
 | 2026-12-11 | Preview moved to `test.echulchul.art` (has a certificate until 2027-03-01); `new.echulchul.art` removed |
+| 2026-12-11 | WordPress (`legacy.echulchul.art`) deleted without backup; content was already complete on the new site |
