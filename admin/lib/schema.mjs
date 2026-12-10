@@ -158,7 +158,11 @@ export const collections = {
   },
   people: {
     label: 'People', folder: true, url: (id) => `/people/${id}`,
-    fields: [f('title', 'string', { required: true, label: 'name' }), f('role', 'string'), f('photo', 'image'), f('order', 'number')],
+    fields: [
+      f('title', 'string', { required: true, label: 'name' }), f('role', 'string'), f('photo', 'image'),
+      f('links', 'list', { label: 'links (Instagram, website, mailto:…)', of: f('link', 'object', { fields: [f('label', 'string'), f('url', 'string', { placeholder: 'https://… or mailto:…' })] }) }),
+      f('order', 'number'),
+    ],
     body: 'bio (Markdown)',
   },
   collections: {

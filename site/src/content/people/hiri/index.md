@@ -1,7 +1,6 @@
 ---
 title: Hiri
-role: sound, code
-photo: ./photo.jpg
-order: 1
+role: Experimental System Artist
+photo: ./photo.png
+order: 2
 ---
-SAMPLE BIO. Data scientist and experimental musician based in Berlin. Works with generative sound, live code and small machines that listen.

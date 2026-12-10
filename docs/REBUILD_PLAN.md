@@ -29,7 +29,7 @@ Source brief: the handover doc (copy it to `docs/handover.md` for reference).
 | 2 | Prototype | Astro site running locally with sample content, blocks, canvas, sketch | ◐ first pass built, review by eye |
 | 3 | Staging preview | Prototype viewable online, old site untouched | ◐ live at new.echulchul.art (HTTP); HTTPS cert pending |
 | 4 | Admin v1 | Local editor: pages, blocks, images, canvas drag, Publish | ◐ built + tested; second OS account left |
-| 5 | Migration | Live Wagtail content + WordPress images exported to new format, redirects | ☐ |
+| 5 | Migration | Live Wagtail content + WordPress images exported to new format, redirects | ◐ Wagtail content migrated; WordPress images left |
 | 6 | Content review | Content checked/filled on staging; decide migrate vs. fresh per item | ☐ |
 | 7 | Cutover | New site serves echulchul.art, rollback ready | ☐ |
 | 8 | Cleanup & security | Old Wagtail/WordPress/DB removed, Django code deleted from `main` | ☐ |
@@ -133,14 +133,24 @@ Saving keeps the YAML's style and comments (the file is updated in place, not re
 
 ## Phase 5 — Migration (live data)
 
-- [ ] 5.1 Get a **production MySQL dump** + `media/` (ask before touching server)
-- [ ] 5.2 Load dump locally (MySQL or convert), point a local Django settings file at it
-- [ ] 5.3 Management command in `migration/`: walk page tree → `index.md` + front matter, M2M → slugs, StreamField → blocks, copy original images
-- [ ] 5.4 WordPress images: zip from legacy site → piece folders
-- [ ] 5.5 Redirects (old URL → new) in the chosen host's format
-- [ ] 5.6 Report (pages, missing images, unknown blocks) → decide migrate vs. start fresh (Q8)
+Done 2026-12-10, read-only on the server: `manage.py dumpdata` streamed to `migration/data/dump.json` and the 95 used originals rsynced to `migration/data/media/` (both gitignored, never committed; no user accounts exported).
 
-_Details: TBD_
+Live content found: 2 artists (Setayesh, Hirbod), 14 artworks (all Setayesh), 158 images (95 used), 6 tags, 1 empty dynamic collection, 6 Wagtail redirects. Much smaller than the models suggest → migrated everything.
+
+Mapping (`node migration/migrate.mjs`, re-runnable):
+- Artwork → **project** (`/works/<same slug>/`; `words` → `night-quarters`), people `[setayesh]`, tags → collections.
+- Body: rich text → `text` (Markdown), statement → `text`, runs of images → `gallery` (column) or `image`, YouTube → `video`.
+- Photos copied like the admin imports them (≤2400 px, JPEG, metadata stripped) as `01.jpg`, `02.jpg`… Cover = first photo. Alt text = "<title>, image N" (to improve in review).
+- Artist → person; **Hirbod → `hiri`** (name "Hiri"); role, photo, links (Instagram, email as shown on the old site).
+- Prototype samples removed (Night Garden, Salt Archive and their pieces, sample tags/lettering). **Xatoxal kept**, tagged `clay`.
+- Home canvas links now point at Faces, Baqarah, Golem (placeholder lettering).
+- Redirects (in `site/public/.htaccess`): `/artists/…` → `/people/…`, `/works/?tag=x` → `/collections/x/`, `/works/?artist=x` → person, old Wagtail short links.
+
+- [x] 5.1 Production data + media (read-only)
+- [x] 5.3 Export script, report: 14 projects, 2 people, 95 photos, 0 missing, 0 unknown blocks
+- [x] 5.4 Redirects
+- [ ] 5.5 WordPress images from `legacy.echulchul.art` (which pieces do they belong to?)
+- [ ] 5.6 Review: alt texts, summaries, years, bios (empty on the old site), home/about text (still SAMPLE)
 
 ## Phase 6 — Content review
 
@@ -195,3 +205,4 @@ Events (+ `.ics`), more blocks, lettering library, stroke-draw animation, sketch
 | 2026-12-10 | Staging host: Namecheap subdomain `new.echulchul.art`, built on the server by cron, `SITE_NOINDEX=1` |
 | 2026-12-10 | Q9: admin = separate small Node server on 127.0.0.1, never deployed |
 | 2026-12-10 | Q10: images resized on import (2400 px, metadata stripped); responsive sizes at build |
+| 2026-12-10 | Migration: each old artwork → a project under Setayesh; Hirbod → hiri; Xatoxal kept; samples removed |

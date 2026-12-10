@@ -25,6 +25,13 @@ const pieces = await piecesOfPerson(person.id);
         {person.data.role && <p class="label">{person.data.role}</p>}
       </div>
       <div class="bio"><Content /></div>
+      {person.data.links.length > 0 && (
+        <ul class="links">
+          {person.data.links.map((l) => (
+            <li><a href={l.url} {...(l.url.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {})}>{l.label}</a></li>
+          ))}
+        </ul>
+      )}
     </div>
   </div>
   {projects.length > 0 && (
@@ -39,6 +46,7 @@ const pieces = await piecesOfPerson(person.id);
   .person { display: grid; grid-template-columns: 22rem 1fr; gap: 3rem; align-items: start; }
   .person img { width: 100%; height: auto; aspect-ratio: 4/5; object-fit: cover; }
   .bio { font-size: 1.15rem; max-width: var(--narrow); }
+  .links { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: .4rem 1.4rem; font-family: var(--font-mono); font-size: .85rem; }
   .section { margin-top: 5rem; }
   .section h2 { margin-bottom: 1.5rem; }
   @media (max-width: 800px) { .person { grid-template-columns: 1fr; } }

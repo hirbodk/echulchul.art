@@ -1,7 +1,11 @@
 ---
 title: Setayesh
-role: performance, objects
+role: Painter Poet Performer
 photo: ./photo.jpg
-order: 2
+links:
+  - label: Instagram
+    url: https://www.instagram.com/sheyates_imesahg
+  - label: Email
+    url: mailto:setayesh.ghasemi.art@gmail.com
+order: 1
 ---
-SAMPLE BIO. Works between performance, ritual and found material. Placeholder text until the real bio arrives.

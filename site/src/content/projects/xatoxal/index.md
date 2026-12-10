@@ -2,7 +2,7 @@
 title: Xatoxal
 summary: Clay wind instruments, painted with slip. (Draft text)
 people: [hiri]
-collections: [objects, sound]
+collections: [clay]
 cover: ../../pieces/xatoxal-1/photo.jpg
 order: 0
 blocks:

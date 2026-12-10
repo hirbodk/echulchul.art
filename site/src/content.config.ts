@@ -17,6 +17,8 @@ const people = defineCollection({
       title: z.string(),
       role: z.string().optional(),
       photo: image().optional(),
+      /** e.g. Instagram, website, email (mailto:) */
+      links: z.array(z.object({ label: z.string(), url: z.string() })).default([]),
       order: z.number().default(0),
     }),
 });
