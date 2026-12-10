@@ -145,34 +145,58 @@ for (const [pk, art] of by['collective.artwork']) {
   const dir = path.join(CONTENT, 'projects', slug);
   await resetDir(dir);
 
-  const blocks = [{ type: 'title' }];
-  let run = []; // consecutive images → one gallery
+  // Photos become full-screen slides (whole work visible: fit contain). The first
+  // slide carries the title and the intro text; a photo followed by a caption
+  // ("statement") becomes a text + photo slide. Video etc. sit between slides.
+  const items = body(art.body);
+  const blocks = [];
+  let slides = null;          // slides block being filled
+  let titled = false;         // the first slide shows the title
+  let pendingText = null;     // intro text waiting for the first photo
+  let introText = '';
+  let side = 'left';
   let n = 0;
-  const flush = () => {
-    if (!run.length) return;
-    blocks.push(run.length === 1
-      ? { type: 'image', image: run[0].image, alt: run[0].alt, width: 'contained' }
-      : { type: 'gallery', layout: 'column', images: run });
-    run = [];
-  };
-  for (const b of body(art.body)) {
+  const caption = (st) => [st.heading && `### ${st.heading}`, md(st.body)].filter(Boolean).join('\n\n');
+  for (let i = 0; i < items.length; i++) {
+    const b = items[i];
     if (b.type === 'image') {
       const file = await copyImage(b.value, dir, String(++n).padStart(2, '0'));
-      if (file) run.push({ image: file, alt: `${old.title}, image ${n}` });
+      if (!file) continue;
+      const photo = { image: file, alt: `${old.title}, image ${n}`, fit: 'contain' };
+      if (!slides) { slides = { type: 'slides', items: [] }; blocks.push(slides); }
+      const capt = items[i + 1]?.type === 'statement' ? caption(items[++i].value) : null;
+      if (!titled) {
+        slides.items.push({ layout: 'text', side: 'left', title: true, text: [pendingText, capt].filter(Boolean).join('\n\n'), ...photo });
+        titled = true; pendingText = null;
+      } else if (capt) {
+        side = side === 'left' ? 'right' : 'left';
+        slides.items.push({ layout: 'text', side, text: capt, ...photo });
+      } else {
+        slides.items.push({ layout: 'full', ...photo });
+      }
       continue;
     }
-    flush();
-    if (b.type === 'rich_text') blocks.push({ type: 'text', width: 'narrow', text: md(b.value) });
-    else if (b.type === 'statement') blocks.push({ type: 'text', width: 'narrow', text: [b.value.heading && `### ${b.value.heading}`, md(b.value.body)].filter(Boolean).join('\n\n') });
+    if (b.type === 'rich_text') {
+      const t = md(b.value);
+      introText ||= t;
+      if (!titled) { pendingText = pendingText ? `${pendingText}\n\n${t}` : t; continue; }
+      const first = slides?.items[0];
+      if (first?.title && !first.text && slides.items.length === 1) { first.text = t; continue; } // text right after the first photo
+      slides = null;
+      blocks.push({ type: 'text', width: 'narrow', text: t });
+      continue;
+    }
+    slides = null;
+    if (b.type === 'statement') blocks.push({ type: 'text', width: 'narrow', text: caption(b.value) });
     else if (b.type === 'video_embed') blocks.push({ type: 'video', url: b.value, title: old.title });
     else if (b.type === 'audio') blocks.push({ type: 'audio', url: b.value.file, title: b.value.title || old.title });
     else if (b.type === 'external_link') blocks.push({ type: 'text', width: 'narrow', text: `[${b.value.text}](${b.value.url})${b.value.note ? ` · ${b.value.note}` : ''}` });
     else report.unknownBlocks.add(b.type);
   }
-  flush();
+  if (pendingText) blocks.unshift({ type: 'text', width: 'narrow', text: pendingText }); // text but no photos
+  if (!titled) blocks.unshift({ type: 'title' });
 
-  const firstText = blocks.find((b) => b.type === 'text')?.text ?? '';
-  const summary = firstText.replace(/[*#_[\]]|\(.*?\)/g, '').split(/(?<=[.!?])\s/)[0].slice(0, 160);
+  const summary = introText.replace(/[*#_[\]]|\(.*?\)/g, '').split(/(?<=[.!?])\s/)[0].slice(0, 160);
   const data = {
     title: old.title,
     ...(summary ? { summary } : {}),
@@ -184,7 +208,7 @@ for (const [pk, art] of by['collective.artwork']) {
   };
   if (n && !existsSync(path.join(dir, '01.jpg'))) data.cover = './01.png';
   await fs.writeFile(path.join(dir, 'index.md'), yamlDoc(data));
-  report.projects.push(`${old.title} → works/${slug} (${n} photos, ${blocks.length} blocks)`);
+  report.projects.push(`${old.title} → works/${slug} (${n} photos: ${blocks.map((b) => b.type === 'slides' ? `${b.items.length} slides` : b.type).join(', ')})`);
 }
 
 // ── 5. keep new-only projects, retag ──

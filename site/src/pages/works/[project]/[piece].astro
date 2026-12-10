@@ -18,7 +18,8 @@ const siblings = await piecesOf(project.id);
 const i = siblings.findIndex((p) => p.id === piece.id);
 const prev = siblings[i - 1];
 const next = siblings[i + 1];
-const hasTitle = blocks.some((b) => b.type === 'title');
+// a title block, or a slide that shows the title, counts as the page's h1
+const hasTitle = blocks.some((b) => b.type === 'title' || (b.type === 'slides' && b.items.some((s) => s.layout === 'text' && s.title)));
 ---
 <Base background={piece.data.background} title={title} description={excerpt}>
   {!hasTitle && <h1 class="sr-only">{title}</h1>}
