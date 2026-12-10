@@ -1,5 +1,5 @@
 #!/bin/bash
-# Build the new static site (site/) and publish it to new.echulchul.art.
+# Build the new static site (site/) and publish the preview at test.echulchul.art.
 # Lives on the Namecheap server as ~/deploy-new.sh (copy of deploy/deploy-new.sh).
 # Uses its own clone (~/echulchul-site); the live Django checkout is not touched.
 #
@@ -9,7 +9,7 @@ set -euo pipefail
 export PATH=/opt/alt/alt-nodejs22/root/usr/bin:$PATH
 export NPM_CONFIG_UPDATE_NOTIFIER=false
 REPO=$HOME/echulchul-site
-OUT=$HOME/new.echulchul.art
+OUT=$HOME/test.echulchul.art
 
 exec 9>"$HOME/tmp/deploy-new.lock"
 flock -n 9 || exit 0                      # a build is already running

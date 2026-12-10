@@ -1,5 +1,14 @@
 # For Apache / LiteSpeed hosts (Namecheap). Cloudflare uses _headers instead.
 Options -Indexes
+
+# Always HTTPS (certificate checks under /.well-known/ may still use plain HTTP).
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+  RewriteCond %{REQUEST_URI} !^/\.well-known/
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+</IfModule>
 ErrorDocument 404 /404.html
 
 <IfModule mod_headers.c>

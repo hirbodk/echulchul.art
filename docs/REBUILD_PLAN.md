@@ -27,7 +27,7 @@ Source brief: the handover doc (copy it to `docs/handover.md` for reference).
 | 0 | Setup | Folders, `.gitignore`, docs in place | ☑ |
 | 1 | Decisions | Q4 URLs, Q5 structure, first lean on Q2/Q3 | ☑ |
 | 2 | Prototype | Astro site running locally with sample content, blocks, canvas, sketch | ◐ first pass built, review by eye |
-| 3 | Staging preview | Prototype viewable online, old site untouched | ◐ live at new.echulchul.art (HTTP); HTTPS cert pending |
+| 3 | Staging preview | Prototype viewable online, old site untouched | ☑ live at https://test.echulchul.art |
 | 4 | Admin v1 | Local editor: pages, blocks, images, canvas drag, Publish | ◐ built + tested; second OS account left |
 | 5 | Migration | Live Wagtail content + WordPress images exported to new format, redirects | ☑ done (old content complete) |
 | 6 | Content review | Content checked/filled on staging; decide migrate vs. fresh per item | ☐ |
@@ -103,19 +103,19 @@ The choice here usually decides Q1 (final host) too.
 **Chosen: B (Namecheap subdomain)**: everything stays on Namecheap, no new service.
 
 How it works:
-- Subdomain `new.echulchul.art` (cPanel), document root `~/new.echulchul.art/`.
+- Subdomain `test.echulchul.art` (cPanel), document root `~/test.echulchul.art/`. (First set up as `new.echulchul.art`; moved on 2026-12-11 because `test` already had a certificate.)
 - The server builds the site itself (cPanel Node 22.24 at `/opt/alt/alt-nodejs22`), from its **own sparse clone** `~/echulchul-site` (only `site/`). The live Django checkout `~/echulchul.art` and `~/deploy.sh` are not touched.
 - `~/deploy-new.sh` (copy of `deploy/deploy-new.sh`): fetch → if `main` moved: `npm ci` (only when the lockfile changed) → `SITE_NOINDEX=1` build → rsync `dist/` into the subdomain folder. A failed build leaves the previous version online. ~30 s.
 - Cron every 5 minutes: `*/5 * * * * $HOME/deploy-new.sh >> $HOME/deploy-new.log 2>&1`. So Publish in the admin → online within ~5 min. Force a rebuild: `ssh … ~/deploy-new.sh --force`.
 - Build with `SITE_NOINDEX=1` → noindex meta on every page + `robots.txt` `Disallow: /`.
 - `site/public/.htaccess` (LiteSpeed): security headers (CSP, nosniff, referrer, permissions), 404 page, no folder listings; `sketches/.htaccess` loosens CSP for the sandboxed sketches. (`_headers` is kept for a possible Cloudflare host.)
 - Disk: clone + node_modules ~250 MB, site ~7 MB.
-- HTTPS: `uapi SSL start_autossl_check` is not allowed on this plan ("no feature autossl"); Namecheap issues certs for subdomains on its own schedule (legacy.echulchul.art got one). If none after a day: cPanel → SSL/TLS Status → run AutoSSL, or the Namecheap SSL tool. Then add an HTTP→HTTPS redirect.
+- HTTPS: cPanel AutoSSL is off on this plan (`autossl: 0`); certificates come from the **Namecheap SSL** tool in cPanel (`ncssl`). `test.echulchul.art` reuses a stored Namecheap/Sectigo certificate, valid until **2027-03-01**. `.htaccess` redirects HTTP → HTTPS (except `/.well-known/`).
 - Rehearsal for cutover (Phase 7): same script, pointed at `public_html`.
 
 - [x] 3.1 noindex switch + robots.txt + security headers (`_headers` and `.htaccess`)
 - [x] 3.2 Subdomain, server clone, build script, cron (2026-12-10)
-- [ ] 3.3 HTTPS certificate for new.echulchul.art, then force HTTPS
+- [x] 3.3 HTTPS: preview moved to test.echulchul.art (existing certificate), HTTP → HTTPS redirect
 
 ## Phase 4 — Admin v1
 
@@ -202,7 +202,8 @@ Events (+ `.ics`), more blocks, lettering library, stroke-draw animation, sketch
 | 2026-12-10 | Q2: nav = Works, People, About (+ Events v2) |
 | 2026-12-10 | Q3: prototype home in both directions, choose by eye |
 | 2026-12-10 | Q3 chosen: **variant A** (dark literary theme + canvases). Optional full-screen page background photos, Katya-style, per page |
-| 2026-12-10 | Staging host: Namecheap subdomain `new.echulchul.art`, built on the server by cron, `SITE_NOINDEX=1` |
+| 2026-12-10 | Staging host: Namecheap subdomain (now `test.echulchul.art`), built on the server by cron, `SITE_NOINDEX=1` |
 | 2026-12-10 | Q9: admin = separate small Node server on 127.0.0.1, never deployed |
 | 2026-12-10 | Q10: images resized on import (2400 px, metadata stripped); responsive sizes at build |
 | 2026-12-10 | Migration: each old artwork → a project under Setayesh; Hirbod → hiri; Xatoxal kept; samples removed |
+| 2026-12-11 | Preview moved to `test.echulchul.art` (has a certificate until 2027-03-01); `new.echulchul.art` removed |
