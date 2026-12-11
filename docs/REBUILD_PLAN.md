@@ -188,6 +188,18 @@ _Details: TBD_
 
 Events (+ `.ics`), more blocks, lettering library, stroke-draw animation, sketch backgrounds, audio-reactive pages, admin as desktop app.
 
+### Backlog: sketch (p5.js) with text over it
+
+Two options, pick one later (est. ~1 h each):
+
+- **A. Sketch as page background:** fixed behind the whole page, content scrolls over it. Admin: page **background** = photo *or* sketch, same **dim** slider.
+- **B. Sketch section block:** a block where the sketch fills the screen (or a set height) with text on top, text position like slides.
+
+Either way:
+- Forward the mouse position to the sandboxed iframe (`postMessage`), so sketches like `drift` still react under the text.
+- Phones show a still image by default (battery), with a per-page switch to live.
+- Dim/scrim behind the text for readability.
+
 ---
 
 ## Decisions log
