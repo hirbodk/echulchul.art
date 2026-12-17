@@ -5,7 +5,7 @@ blocks:
   - type: canvas
     aspect: viewport
     mobileMode: stack
-    background: {kind: image, image: ./bg.jpg, dim: 0.45, grayscale: true}
+    background: {kind: image, image: ./dsc-1752-dithered.png, dim: 0.45, grayscale: true}
     items:
       - {type: drawing, src: echulchul, label: echulchul, x: 7%, y: 18%, width: 42%, rotate: -3, color: "#e8e4d9", z: 2}
       - {type: text, text: "an art collective. performance, sound, objects, code.", x: 8%, y: 42%, width: 30%, size: 1.5, font: body, color: "#c8b89a"}
