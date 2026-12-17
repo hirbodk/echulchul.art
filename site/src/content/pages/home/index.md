@@ -17,6 +17,6 @@ blocks:
     width: narrow
     align: center
     text: |
-      SAMPLE INTRO. echulchul is a collective working between performance, sound and
+      echulchul is a collective working between performance, sound and
       code.
 ---
