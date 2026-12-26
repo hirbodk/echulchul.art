@@ -1,6 +1,7 @@
 ---
-title: Hiri
+title: Hirbod
 role: Experimental System Artist
-photo: ./photo.png
+photo: ./2026-12-27-00-06-48-dithered-1.png
+links: []
 order: 2
 ---
