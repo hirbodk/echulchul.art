@@ -1,6 +1,9 @@
 ---
 title: Imhullu 𒅎𒅆𒌨
 year: 2026
+people:
+  - setayesh
+  - hiri
 collections:
   - performance
 cover: ./photo-2026-12-26-17-13-34.jpg
