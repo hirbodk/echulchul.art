@@ -1,5 +1,5 @@
 ---
-title: Xatoxal
+title: Sonic Sculptures
 summary: Clay wind instruments, painted with slip. (Draft text)
 people: [hiri]
 collections: [clay]
