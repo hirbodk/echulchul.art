@@ -208,6 +208,7 @@ export const collections = {
 collections.settings = {
   label: 'Site settings', folder: true, single: true,
   fields: [
+    f('favicon', 'image', { label: 'favicon: browser tab icon (square SVG or PNG; empty = default)' }),
     f('shortcuts', 'list', {
       label: 'shortcuts: /from → to (e.g. /setayesh → /people/setayesh)',
       of: f('shortcut', 'object', { fields: [

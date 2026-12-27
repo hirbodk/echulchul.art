@@ -202,6 +202,11 @@ async function importImage(collection, id, filename, buf) {
   const rawExt = path.extname(filename);
   const ext = rawExt.toLowerCase();
   const base = slugify(path.basename(filename, rawExt));
+  if (ext === '.svg') { // e.g. a favicon: kept as a vector, colours untouched
+    const name = await uniqueName(dir, base, '.svg');
+    await fs.writeFile(path.join(dir, name), safeSvg(buf));
+    return { file: `./${name}`, title: humanize(base) };
+  }
   let img = sharp(buf, { failOn: 'none' }).rotate() // apply camera orientation; metadata (GPS etc.) is dropped
     .resize({ width: 2400, height: 2400, fit: 'inside', withoutEnlargement: true });
   let outExt;
@@ -216,14 +221,20 @@ async function importImage(collection, id, filename, buf) {
 
 const humanize = (s) => s.replace(/[-_]+/g, ' ').replace(/\s+/g, ' ').trim().replace(/^./, (c) => c.toUpperCase());
 
-/** Make a traced drawing safe to inline and recolourable. */
-function cleanSvg(svg) {
+/** Strip anything executable from an SVG. */
+function safeSvg(svg) {
   let s = svg.toString('utf8');
   if (!/<svg[\s>]/i.test(s)) throw httpError(400, 'not an SVG');
   s = s.replace(/<\?xml[\s\S]*?\?>/g, '').replace(/<!DOCTYPE[\s\S]*?>/gi, '')
     .replace(/<script[\s\S]*?<\/script>/gi, '').replace(/<foreignObject[\s\S]*?<\/foreignObject>/gi, '')
     .replace(/\son\w+\s*=\s*("[^"]*"|'[^']*')/gi, '').replace(/(href\s*=\s*["'])\s*javascript:[^"']*/gi, '$1#')
     .replace(/<metadata[\s\S]*?<\/metadata>/gi, '').replace(/<sodipodi:[\s\S]*?\/>/gi, '');
+  return s.trim() + '\n';
+}
+
+/** Make a traced drawing safe to inline and recolourable. */
+function cleanSvg(svg) {
+  let s = safeSvg(svg);
   // black (Inkscape's Trace Bitmap default) → currentColor, so CSS can colour it
   s = s.replace(/(fill|stroke)\s*=\s*["'](#000000|#000|black)["']/gi, '$1="currentColor"')
     .replace(/(fill|stroke)\s*:\s*(#000000|#000|black)/gi, '$1:currentColor');

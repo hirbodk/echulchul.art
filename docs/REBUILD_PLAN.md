@@ -221,3 +221,5 @@ Either way:
 | 2026-12-11 | Preview moved to `test.echulchul.art` (has a certificate until 2027-03-01); `new.echulchul.art` removed |
 | 2026-12-11 | WordPress (`legacy.echulchul.art`) deleted without backup; content was already complete on the new site |
 | 2026-12-27 | People get their own block page at `/people/<id>/` (canvas etc.; empty = classic page) plus a fixed `/people/<id>/works/` (profile + projects grid), linked by a Page · Works switch. New blocks: Works grid, Profile |
+| 2026-12-27 | Site settings entry (`settings/site/index.md`): shortcuts (`/setayesh` → Astro redirects, checked against existing addresses) and favicon (SVG as is, PNG → 64 px + 180 px) |
+| 2026-12-27 | Hide = one "hidden" checkbox for projects, pieces, people, pages (stored as `draft: true`); not built, still shown in the local preview with a note |

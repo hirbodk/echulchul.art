@@ -1,0 +1,14 @@
+---
+// Browser tab icon from Site settings (SVG as is; PNG → 64 px + 180 px for iPhone home
+// screens). Without one, public/favicon.svg.
+import { getEntry } from 'astro:content';
+import { getImage } from 'astro:assets';
+const fav = (await getEntry('settings', 'site'))?.data.favicon;
+const svg = fav?.format === 'svg';
+const icon = fav && !svg ? await getImage({ src: fav, width: 64, height: 64, fit: 'cover', format: 'png' }) : null;
+const apple = fav && !svg ? await getImage({ src: fav, width: 180, height: 180, fit: 'cover', format: 'png' }) : null;
+---
+{!fav && <link rel="icon" href="/favicon.svg" type="image/svg+xml" />}
+{svg && <link rel="icon" href={fav.src} type="image/svg+xml" />}
+{icon && <link rel="icon" href={icon.src} type="image/png" sizes="64x64" />}
+{apple && <link rel="apple-touch-icon" href={apple.src} />}

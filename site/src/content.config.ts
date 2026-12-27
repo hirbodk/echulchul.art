@@ -94,8 +94,10 @@ const pages = defineCollection({
 // Site-wide options: one entry, settings/site/index.md
 const settings = defineCollection({
   loader: folder('settings'),
-  schema: z.object({
+  schema: ({ image }) => z.object({
     title: z.string(),
+    /** browser tab icon, square SVG or PNG next to index.md; empty = public/favicon.svg */
+    favicon: image().optional(),
     /** short addresses, turned into redirects by astro.config.mjs (src/lib/shortcuts.mjs) */
     shortcuts: z.array(z.object({ from: z.string(), to: z.string() })).default([]),
   }),

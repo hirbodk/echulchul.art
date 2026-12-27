@@ -44,7 +44,8 @@ itself if it isn't running. Stop with Ctrl+C.
   a shortcut) lead to "not found" until it is shown again.
 - **Site settings** (bottom of the left list): **shortcuts** such as
   `/setayesh` → `/people/setayesh` (or to a full `https://…` link). Check refuses
-  a name the site already uses (`works`, `about`, …). The live preview only picks
+  a name the site already uses (`works`, `about`, …). **favicon**: upload a square SVG or
+  PNG (PNG also gives the iPhone home-screen icon); empty = the default icon. The live preview only picks
   up new shortcuts after a restart of the admin; the online site after Publish.
 - **Middle:** the fields and the blocks. Click a block to open it; drag `⠿`
   or use ↑ ↓ to reorder. **Save** with the button or ⌘S.
