@@ -15,7 +15,7 @@ blocks:
         y: -7.6
         width: 103.6
         rotate: 0
-        z: 2
+        z: 1
         hoverColor: "#eb0000"
       - type: drawing
         src: file-1
@@ -84,4 +84,15 @@ blocks:
           y: 31.8
           width: 14.4
           rotate: 0
+      - type: text
+        text: more ..
+        x: 50.2
+        y: 80.3
+        width: 25
+        rotate: 0
+        z: 3
+        size: 1.6
+        font: body
+        color: "#e8e4d9"
+        link: /people/hiri/works/
 ---

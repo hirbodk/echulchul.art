@@ -1,6 +1,6 @@
 ---
-title: Night Quarters
-summary: Night Quarters is a thirty day collective writing experiment initiated by Jahika, who invited five other writers, including Setayesh Ghasemi, to take part in th
+title: Xabgah
+summary: Xabgah (خوابگاه) is a thirty day collective writing experiment initiated by Jahika.
 people:
   - setayesh
   - hiri
@@ -14,7 +14,7 @@ blocks:
         side: left
         title: true
         text: |-
-          **Night Quarters** is a thirty day collective writing experiment initiated by Jahika, who invited five other writers, including Setayesh Ghasemi, to take part in the project.
+          **Xabgah (خوابگاه)** is a thirty day collective writing experiment initiated by Jahika, who invited five other writers, including Setayesh and Hirbod, to take part in the project.
 
           Every night, at the same fixed hour, all six participants simultaneously described the place where the author sleeps. Written in parallel and without communication during the process, the texts gradually shaped a shared space through language and time.
 
