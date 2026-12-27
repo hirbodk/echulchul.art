@@ -132,12 +132,13 @@ async function listEntries() {
 }
 
 const safeUrl = (def, id, data) => { try { return def.url(id, data); } catch { return null; } };
+const extraLinks = (def, id) => { try { return def.links?.(id) ?? []; } catch { return []; } };
 
 async function readEntry(collection, id) {
   const file = entryFile(collection, id);
   if (!existsSync(file)) throw httpError(404, 'not found');
   const { data, body } = parseMd(await fs.readFile(file, 'utf8'));
-  return { collection, id, data, body, files: await folderImages(file), url: safeUrl(collections[collection], id, data) };
+  return { collection, id, data, body, files: await folderImages(file), url: safeUrl(collections[collection], id, data), links: extraLinks(collections[collection], id) };
 }
 
 async function folderImages(file) {
@@ -169,7 +170,7 @@ async function createEntry(collection, { title, template, project }) {
     if (!project) throw httpError(400, 'choose a project for the piece');
     data.project = project;
   }
-  if (def.blocks) {
+  if (def.blocks && collection !== 'people') { // new people start with the classic page
     const t = templates[template] ?? templates.empty;
     if (collection === 'pieces' && template && template !== 'empty') data.template = template;
     data.blocks = structuredClone(t.blocks);

@@ -1,0 +1,29 @@
+---
+// A person's own page (blocks: canvas, text, …). Without blocks: the classic profile + works.
+import Base from '../../../layouts/Base.astro';
+import Blocks from '../../../blocks/Blocks.astro';
+import PersonProfile from '../../../components/PersonProfile.astro';
+import PersonNav from '../../../components/PersonNav.astro';
+import Works from '../../../blocks/Works.astro';
+import { getPeople, showsTitle } from '../../../lib/content';
+
+export async function getStaticPaths() {
+  return (await getPeople()).map((person) => ({ params: { person: person.id }, props: { person } }));
+}
+const { person } = Astro.props;
+const { title, theme, header, background, blocks } = person.data;
+const meta = { title, person: person.id };
+---
+{blocks.length > 0 ? (
+  <Base title={title} theme={theme} header={header} background={background}>
+    <PersonNav person={person} current="page" />
+    {!showsTitle(blocks, person.id) && <h1 class="sr-only">{title}</h1>}
+    <Blocks blocks={blocks} meta={meta} />
+  </Base>
+) : (
+  <Base title={title}>
+    <PersonProfile person={person} h1 />
+    <div class="section"><Works block={{ type: 'works', pieces: true }} meta={meta} /></div>
+  </Base>
+)}
+<style>.section { margin-top: 5rem; }</style>

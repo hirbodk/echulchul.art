@@ -29,6 +29,14 @@ itself if it isn't running. Stop with Ctrl+C.
 
 - **Left:** projects with their pieces, people, collections (tags), pages.
   `+` makes a new one. Pieces start from a template (performance, object, text, empty).
+- **People pages:** each person has two pages. `/people/<name>/` is their **own
+  page**: add blocks (canvas, text, slides, sketch…) to design it. With no blocks
+  it shows the classic profile + works. `/people/<name>/works/` always shows the
+  profile and the grid of projects. Once someone has blocks, both pages get a
+  small **Page · Works** switch. **works page** (next to preview) previews it.
+- **New blocks:** **Works grid** (projects of a person, everyone, or one
+  collection; optionally the pieces too) and **Profile** (photo, name, role, bio,
+  links). Both can go on any page; on a person's page "this page's person" is the default.
 - **Middle:** the fields and the blocks. Click a block to open it; drag `⠿`
   or use ↑ ↓ to reorder. **Save** with the button or ⌘S.
 - **Right:** live preview of the page (reloads after saving).

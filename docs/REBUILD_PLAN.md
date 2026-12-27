@@ -220,3 +220,4 @@ Either way:
 | 2026-12-10 | Migration: each old artwork → a project under Setayesh; Hirbod → hiri; Xatoxal kept; samples removed |
 | 2026-12-11 | Preview moved to `test.echulchul.art` (has a certificate until 2027-03-01); `new.echulchul.art` removed |
 | 2026-12-11 | WordPress (`legacy.echulchul.art`) deleted without backup; content was already complete on the new site |
+| 2026-12-27 | People get their own block page at `/people/<id>/` (canvas etc.; empty = classic page) plus a fixed `/people/<id>/works/` (profile + projects grid), linked by a Page · Works switch. New blocks: Works grid, Profile |

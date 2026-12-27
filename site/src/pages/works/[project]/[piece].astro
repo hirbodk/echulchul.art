@@ -1,7 +1,7 @@
 ---
 import Base from '../../../layouts/Base.astro';
 import Blocks from '../../../blocks/Blocks.astro';
-import { getPieces, piecesOf, named, url } from '../../../lib/content';
+import { getPieces, piecesOf, named, showsTitle, url } from '../../../lib/content';
 import { getEntry } from 'astro:content';
 
 export async function getStaticPaths() {
@@ -18,8 +18,7 @@ const siblings = await piecesOf(project.id);
 const i = siblings.findIndex((p) => p.id === piece.id);
 const prev = siblings[i - 1];
 const next = siblings[i + 1];
-// a title block, or a slide that shows the title, counts as the page's h1
-const hasTitle = blocks.some((b) => b.type === 'title' || (b.type === 'slides' && b.items.some((s) => s.layout === 'text' && s.title)));
+const hasTitle = showsTitle(blocks);
 ---
 <Base background={piece.data.background} title={title} description={excerpt}>
   {!hasTitle && <h1 class="sr-only">{title}</h1>}

@@ -1,0 +1,38 @@
+---
+// Photo, name, role, bio and links of a person. Used by the works page and the profile block.
+import { Image } from 'astro:assets';
+import { render } from 'astro:content';
+import { widths, quality } from '../lib/images';
+import type { Person } from '../lib/content';
+interface Props { person: Person; h1?: boolean }
+const { person, h1 = false } = Astro.props;
+const { Content } = await render(person);
+const H = h1 ? 'h1' : 'h2';
+---
+<div class="wrap wide page-head person">
+  {person.data.photo && <Image class="gray" src={person.data.photo} alt={`Portrait of ${person.data.title}`} widths={widths.tile} quality={quality} sizes="(max-width: 700px) 100vw, 22rem" />}
+  <div class="flow">
+    <div>
+      <a class="label" href="/people">People</a>
+      <H class="name">{h1 ? person.data.title : <a href={`/people/${person.id}`}>{person.data.title}</a>}</H>
+      {person.data.role && <p class="label">{person.data.role}</p>}
+    </div>
+    <div class="bio"><Content /></div>
+    {person.data.links.length > 0 && (
+      <ul class="links">
+        {person.data.links.map((l) => (
+          <li><a href={l.url} {...(l.url.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {})}>{l.label}</a></li>
+        ))}
+      </ul>
+    )}
+  </div>
+</div>
+<style>
+  .person { display: grid; grid-template-columns: 22rem 1fr; gap: 3rem; align-items: start; }
+  .person img { width: 100%; height: auto; aspect-ratio: 4/5; object-fit: cover; }
+  h2.name { font-size: clamp(2.2rem, 5vw, 3.6rem); font-style: italic; }
+  h2.name a { color: inherit; text-decoration: none; }
+  .bio { font-size: 1.15rem; max-width: var(--narrow); }
+  .links { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: .4rem 1.4rem; font-family: var(--font-mono); font-size: .85rem; }
+  @media (max-width: 800px) { .person { grid-template-columns: 1fr; } }
+</style>

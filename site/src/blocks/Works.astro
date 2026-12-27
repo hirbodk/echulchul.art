@@ -1,0 +1,35 @@
+---
+// Projects grid (+ optional pieces rows) for one person, everyone, or one collection.
+import { getEntry } from 'astro:content';
+import ProjectGrid from '../components/ProjectGrid.astro';
+import WorkRows from '../components/WorkRows.astro';
+import { getProjects, getPieces } from '../lib/content';
+import type { Block } from '../lib/blocks-schema';
+import type { TitleMeta } from './Title.astro';
+interface Props { block: Extract<Block, { type: 'works' }>; meta: TitleMeta }
+const { block, meta } = Astro.props;
+
+const who = block.person === 'all' ? undefined : (block.person ?? meta.person);
+if (who && !(await getEntry('people', who))) throw new Error(`Works block: no person "${who}"`);
+if (block.collection && !(await getEntry('collections', block.collection))) throw new Error(`Works block: no collection "${block.collection}"`);
+
+let projects = (await getProjects())
+  .filter((p) => !who || p.data.people.some((r) => r.id === who))
+  .filter((p) => !block.collection || p.data.collections.some((r) => r.id === block.collection));
+if (block.limit) projects = projects.slice(0, block.limit);
+const shown = new Set(projects.map((p) => p.id));
+const pieces = block.pieces
+  ? (await getPieces()).filter((p) => (who ? p.data.artists.some((r) => r.id === who) : true) && (!block.collection || shown.has(p.data.project.id)))
+  : [];
+---
+{projects.length > 0 && (
+  <section class="wrap wide works-block">
+    <h2 class="label">{block.heading ?? 'Projects'}</h2>
+    <ProjectGrid projects={projects} />
+  </section>
+)}
+{pieces.length > 0 && <div class="works-pieces"><WorkRows pieces={pieces} heading="Pieces" /></div>}
+<style>
+  .works-block h2 { margin-bottom: 1.5rem; }
+  .works-pieces { margin-top: 5rem; }
+</style>

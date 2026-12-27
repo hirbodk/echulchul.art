@@ -6,6 +6,8 @@ export interface TitleMeta {
   people?: { id: string; title: string }[];
   project?: { id: string; title: string };
   tags?: { id: string; title: string }[];
+  /** id of the person whose page this is (people pages) */
+  person?: string;
 }
 interface Props { block: Extract<Block, { type: 'title' }>; meta: TitleMeta }
 const { block, meta } = Astro.props;

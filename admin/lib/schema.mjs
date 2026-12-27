@@ -133,6 +133,21 @@ export const blockTypes = {
       f('phone', 'select', { options: ['still', 'live'], default: 'still', label: 'on phones' }),
     ],
   },
+  works: {
+    label: 'Works grid (projects)',
+    fields: [
+      f('person', 'ref', { collection: 'people', extra: [{ value: 'all', label: 'everyone' }], empty: "this page's person / everyone",
+        label: 'whose works' }),
+      f('collection', 'ref', { collection: 'collections', empty: 'any collection', label: 'only collection' }),
+      f('limit', 'number', { label: 'at most (empty = all)' }),
+      f('pieces', 'boolean', { label: 'also list pieces' }),
+      f('heading', 'string', { placeholder: 'Projects' }),
+    ],
+  },
+  profile: {
+    label: 'Profile (photo, name, bio, links)',
+    fields: [f('person', 'ref', { collection: 'people', empty: "this page's person", label: 'person' })],
+  },
   embed: { label: 'Raw HTML (trusted only)', fields: [f('html', 'markdown', { label: 'HTML' })] },
 };
 
@@ -158,12 +173,18 @@ export const collections = {
   },
   people: {
     label: 'People', folder: true, url: (id) => `/people/${id}`,
+    // the fixed overview page; /people/<id>/ shows the blocks once there are any
+    links: (id) => [{ label: 'works page', url: `/people/${id}/works` }],
     fields: [
       f('title', 'string', { required: true, label: 'name' }), f('role', 'string'), f('photo', 'image'),
       f('links', 'list', { label: 'links (Instagram, website, mailto:…)', of: f('link', 'object', { fields: [f('label', 'string'), f('url', 'string', { placeholder: 'https://… or mailto:…' })] }) }),
       f('order', 'number'),
+      f('theme', 'select', { options: ['dark', 'collage'], default: 'dark', label: 'theme (own page)' }),
+      f('header', 'boolean', { default: true, label: 'show header (own page)' }), pageBackground,
     ],
     body: 'bio (Markdown)',
+    blocks: true,
+    blocksNote: 'Own page at /people/…/ — leave empty for the classic page (profile + works). The works page /people/…/works/ always shows profile + works.',
   },
   collections: {
     label: 'Collections (tags)', folder: false, url: (id) => `/collections/${id}`,
@@ -202,7 +223,7 @@ export const templates = {
 /** JSON-safe version for the browser (drops functions). */
 export function describe() {
   const cols = Object.fromEntries(
-    Object.entries(collections).map(([k, v]) => [k, { label: v.label, folder: v.folder, fields: v.fields, blocks: !!v.blocks, body: v.body ?? null }]),
+    Object.entries(collections).map(([k, v]) => [k, { label: v.label, folder: v.folder, fields: v.fields, blocks: !!v.blocks, blocksNote: v.blocksNote ?? null, body: v.body ?? null }]),
   );
   return { collections: cols, blockTypes, templates, canvasItemFields };
 }

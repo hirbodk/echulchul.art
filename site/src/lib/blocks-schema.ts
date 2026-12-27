@@ -165,6 +165,27 @@ export function blocksSchema(image: ImageFn) {
     items: z.array(slide).min(1),
   });
 
+  // Grid of projects (the "works" format), optionally with the pieces as rows.
+  // person: empty = the person whose page this is (or everyone elsewhere), "all" = everyone.
+  const optId = z.string().optional().transform((v) => v || undefined);
+  const works = z.object({
+    type: z.literal('works'),
+    person: optId,
+    /** only projects tagged with this collection, e.g. "clay" */
+    collection: optId,
+    /** at most this many projects */
+    limit: z.number().optional(),
+    /** also list the pieces below the grid */
+    pieces: z.boolean().default(false),
+    heading: z.string().optional(),
+  });
+
+  // Photo, name, role, bio and links of a person (empty = the person whose page this is).
+  const profile = z.object({
+    type: z.literal('profile'),
+    person: optId,
+  });
+
   const embed = z.object({
     type: z.literal('embed'),
     /** raw HTML: trusted content only */
@@ -172,7 +193,7 @@ export function blocksSchema(image: ImageFn) {
   });
 
   return z
-    .array(z.discriminatedUnion('type', [canvas, text, title, img, gallery, video, audio, credits, sketch, slides, embed]))
+    .array(z.discriminatedUnion('type', [canvas, text, title, img, gallery, video, audio, credits, sketch, slides, works, profile, embed]))
     .default([]);
 }
 

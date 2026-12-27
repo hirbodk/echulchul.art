@@ -27,10 +27,17 @@ export const piecesOfPerson = async (personId: string) =>
 export const projectsOfTag = async (tagId: string) =>
   (await getProjects()).filter((p) => p.data.collections.some((r) => r.id === tagId));
 
+/** Does this block list already show the page's h1? (title block, title slide, own profile) */
+export const showsTitle = (blocks: { type: string; items?: unknown[]; person?: string }[], person?: string) =>
+  blocks.some((b) => b.type === 'title'
+    || (b.type === 'slides' && (b.items as { layout: string; title?: boolean }[]).some((s) => s.layout === 'text' && s.title))
+    || (b.type === 'profile' && person !== undefined && (b.person ?? person) === person));
+
 export const url = {
   project: (id: string) => `/works/${id}`,
   piece: (p: Piece) => `/works/${p.data.project.id}/${p.id}`,
   person: (id: string) => `/people/${id}`,
+  personWorks: (id: string) => `/people/${id}/works`,
   tag: (id: string) => `/collections/${id}`,
 };
 

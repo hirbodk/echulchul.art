@@ -2,7 +2,7 @@
 import Base from '../../../layouts/Base.astro';
 import Blocks from '../../../blocks/Blocks.astro';
 import WorkRows from '../../../components/WorkRows.astro';
-import { getProjects, piecesOf, named } from '../../../lib/content';
+import { getProjects, piecesOf, named, showsTitle } from '../../../lib/content';
 
 export async function getStaticPaths() {
   return (await getProjects()).map((project) => ({ params: { project: project.id }, props: { project } }));
@@ -12,8 +12,7 @@ const { title, year, summary, blocks } = project.data;
 const people = await named('people', project.data.people);
 const tags = await named('collections', project.data.collections);
 const pieces = await piecesOf(project.id);
-// a title block, or a slide that shows the title, counts as the page's h1
-const hasTitle = blocks.some((b) => b.type === 'title' || (b.type === 'slides' && b.items.some((s) => s.layout === 'text' && s.title)));
+const hasTitle = showsTitle(blocks);
 ---
 <Base background={project.data.background} title={title} description={summary}>
   {!hasTitle && <h1 class="sr-only">{title}</h1>}

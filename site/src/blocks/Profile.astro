@@ -1,0 +1,14 @@
+---
+// A person's photo, name, role, bio and links as a block.
+import { getEntry } from 'astro:content';
+import PersonProfile from '../components/PersonProfile.astro';
+import type { Block } from '../lib/blocks-schema';
+import type { TitleMeta } from './Title.astro';
+interface Props { block: Extract<Block, { type: 'profile' }>; meta: TitleMeta }
+const { block, meta } = Astro.props;
+const id = block.person ?? meta.person;
+if (!id) throw new Error('Profile block: choose a person (only people pages may leave it empty)');
+const person = await getEntry('people', id);
+if (!person) throw new Error(`Profile block: no person "${id}"`);
+---
+<PersonProfile person={person} h1={id === meta.person} />

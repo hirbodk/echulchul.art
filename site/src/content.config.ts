@@ -20,6 +20,12 @@ const people = defineCollection({
       /** e.g. Instagram, website, email (mailto:) */
       links: z.array(z.object({ label: z.string(), url: z.string() })).default([]),
       order: z.number().default(0),
+      // Optional own page at /people/<id>/ (canvas, text, …). Without blocks that
+      // address shows the classic profile + works; /people/<id>/works/ always does.
+      theme: z.enum(['dark', 'collage']).default('dark'),
+      header: z.boolean().default(true),
+      background: pageBackgroundSchema(image),
+      blocks: blocksSchema(image),
     }),
 });
 

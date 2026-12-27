@@ -12,6 +12,8 @@ import Credits from './Credits.astro';
 import Sketch from './Sketch.astro';
 import Embed from './Embed.astro';
 import Slides from './Slides.astro';
+import Works from './Works.astro';
+import Profile from './Profile.astro';
 
 interface Props {
   blocks: Block[];
@@ -32,6 +34,8 @@ const { blocks, meta } = Astro.props;
       case 'credits': return <Credits block={block} />;
       case 'sketch': return <Sketch block={block} />;
       case 'slides': return <Slides block={block} meta={meta} />;
+      case 'works': return <Works block={block} meta={meta} />;
+      case 'profile': return <Profile block={block} meta={meta} />;
       case 'embed': return <Embed block={block} />;
     }
   })}

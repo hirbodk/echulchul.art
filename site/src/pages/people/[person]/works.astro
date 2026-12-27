@@ -1,0 +1,22 @@
+---
+// The fixed overview: profile, projects grid, pieces. Always at /people/<id>/works/.
+import Base from '../../../layouts/Base.astro';
+import PersonProfile from '../../../components/PersonProfile.astro';
+import PersonNav from '../../../components/PersonNav.astro';
+import Works from '../../../blocks/Works.astro';
+import { getPeople } from '../../../lib/content';
+
+export async function getStaticPaths() {
+  return (await getPeople()).map((person) => ({ params: { person: person.id }, props: { person } }));
+}
+const { person } = Astro.props;
+const ownPage = person.data.blocks.length > 0;
+---
+<Base title={ownPage ? `${person.data.title} · Works` : person.data.title}>
+  {ownPage && <PersonNav person={person} current="works" />}
+  <PersonProfile person={person} h1 />
+  <div class="section">
+    <Works block={{ type: 'works', pieces: true }} meta={{ title: person.data.title, person: person.id }} />
+  </div>
+</Base>
+<style>.section { margin-top: 5rem; }</style>

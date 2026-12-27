@@ -150,8 +150,10 @@ function field(fld, obj, ctx) {
       return wrap(fld, h('input', { type: 'checkbox', checked: obj[fld.key] ?? fld.default ?? false, onchange: (e) => { set(e.target.checked); ctx.redraw(); } }), true);
     case 'ref': {
       const list = S.entries[fld.collection] ?? [];
-      return wrap(fld, h('select', { onchange: (e) => set(e.target.value) },
-        h('option', { value: '' }, '— choose —'), list.map((x) => h('option', { value: x.id, selected: x.id === val }, x.title))));
+      return wrap(fld, h('select', { onchange: (e) => set(e.target.value || undefined) },
+        h('option', { value: '' }, fld.empty ? `— ${fld.empty} —` : '— choose —'),
+        (fld.extra ?? []).map((x) => h('option', { value: x.value, selected: x.value === val }, x.label)),
+        list.map((x) => h('option', { value: x.id, selected: x.id === val }, x.title))));
     }
     case 'refs': {
       const list = S.entries[fld.collection] ?? [];
@@ -357,6 +359,8 @@ function summary(b) {
     case 'video': case 'audio': return b.url ?? '';
     case 'credits': return (b.items ?? []).map((i) => i.label).join(', ');
     case 'sketch': return b.src ?? '';
+    case 'works': return [b.person === 'all' ? 'everyone' : b.person, b.collection, b.limit && `max ${b.limit}`].filter(Boolean).join(' · ');
+    case 'profile': return b.person ?? '';
     default: return '';
   }
 }
@@ -371,10 +375,12 @@ function renderEditor() {
     h('div', {}, h('div', { class: 'kind' }, def.label), h('h2', {}, cur.data.title ?? cur.id)),
     h('span', { class: 'dirty-dot' }),
     cur.url && h('button', { onclick: () => showPreview(cur.url) }, 'preview'),
+    ...(cur.links ?? []).map((l) => h('button', { onclick: () => showPreview(l.url) }, l.label)),
     h('button', { class: 'primary save', onclick: save, title: 'Save (⌘S)' }, 'Save'));
   const parts = [head, form(def.fields, cur.data, ctx)];
   if (def.body) parts.push(h('div', { class: 'field', style: { marginTop: '.6rem' } }, h('div', { class: 'lbl' }, def.body),
     h('textarea', { value: cur.body ?? '', style: { minHeight: '9rem' }, oninput: (e) => { cur.body = e.target.value; markDirty(); } })));
+  if (def.blocksNote) parts.push(h('p', { class: 'hint' }, def.blocksNote));
   if (def.blocks) parts.push(blocksEditor(cur.data, ctx));
   ed.replaceChildren(...parts);
   renderHead();
@@ -473,9 +479,10 @@ function newDialog(collection, project) {
   const v = { title: '', template: collection === 'pieces' ? 'object' : 'empty', project: project ?? (S.cur?.collection === 'projects' ? S.cur.id : '') };
   const fields = [{ key: 'title', kind: 'string', label: 'title', required: true }];
   if (collection === 'pieces') fields.push({ key: 'project', kind: 'ref', collection: 'projects', label: 'project', required: true });
-  if (def.blocks) fields.push({ key: 'template', kind: 'select', label: 'template', options: Object.keys(S.schema.templates) });
+  const templated = def.blocks && collection !== 'people'; // new people start with the classic page
+  if (templated) fields.push({ key: 'template', kind: 'select', label: 'template', options: Object.keys(S.schema.templates) });
   const dlg = h('dialog', {}, h('h3', {}, `New: ${def.label}`), form(fields, v, { redraw() {} }),
-    def.blocks && h('p', { class: 'hint', style: { color: 'var(--dim)', fontSize: '12px' } },
+    templated && h('p', { class: 'hint', style: { color: 'var(--dim)', fontSize: '12px' } },
       Object.entries(S.schema.templates).map(([k, t]) => `${k}: ${t.label}`).join(' · ')),
     h('menu', {}, h('button', { onclick: () => dlg.close() }, 'Cancel'), h('button', { class: 'primary', onclick: async () => {
       try {
