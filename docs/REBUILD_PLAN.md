@@ -27,11 +27,11 @@ Source brief: the handover doc (copy it to `docs/handover.md` for reference).
 | 0 | Setup | Folders, `.gitignore`, docs in place | ☑ |
 | 1 | Decisions | Q4 URLs, Q5 structure, first lean on Q2/Q3 | ☑ |
 | 2 | Prototype | Astro site running locally with sample content, blocks, canvas, sketch | ◐ first pass built, review by eye |
-| 3 | Staging preview | Prototype viewable online, old site untouched | ☑ live at https://test.echulchul.art |
+| 3 | Staging preview | Prototype viewable online, old site untouched | ☑ done; test.echulchul.art now forwards to echulchul.art |
 | 4 | Admin v1 | Local editor: pages, blocks, images, canvas drag, Publish | ◐ built + tested; second OS account left |
 | 5 | Migration | Live Wagtail content + WordPress images exported to new format, redirects | ☑ done (old content complete) |
 | 6 | Content review | Content checked/filled on staging; decide migrate vs. fresh per item | ☐ |
-| 7 | Cutover | New site serves echulchul.art, rollback ready | ☐ |
+| 7 | Cutover | New site serves echulchul.art, rollback ready | ☑ 2026-12-27, see `docs/CUTOVER.md` |
 | 8 | Cleanup & security | Old Wagtail/WordPress/DB removed, Django code deleted from `main` | ☐ |
 | 9 | v2 | Events, lettering library, animations, … | ☐ |
 
@@ -167,11 +167,11 @@ Server checkout state (checked 2026-12-10, read-only): HEAD `fc0ea20` = GitHub =
 - `stash@{0}` from July (old WIP on `ed35776`: trash setting, whitenoise, old hosts/paths), mostly superseded
 → a `git pull` on the server is fine as long as our commits don't touch those files.
 
-- [ ] Final host decided (Q1); CI deploy working
-- [ ] Tag `wagtail-final` + final DB dump stored offline
-- [ ] Switch: Namecheap → replace Passenger lines in `public_html/.htaccess` with static files; or Cloudflare → point DNS
-- [ ] Verify: pages, redirects, HTTPS, headers
-- [ ] **Rollback plan** written and tested before switching
+- [x] Host: Namecheap (same server); cron build every 5 min (`~/deploy-new.sh` → `~/public_html`)
+- [x] Tag `wagtail-final` + full cPanel backup (files + DB) in `~/backups/wagtail-2026-12-27/`, copy on Hiri's Mac
+- [x] Switch: Wagtail app stopped (not deleted), old web files moved to the backup folder, static site in `public_html`
+- [x] Verify: pages, old links, shortcuts, www → apex, HTTPS, headers, robots, 404
+- [x] **Rollback** written (`docs/CUTOVER.md`) and rehearsed (app stop/start; `.htaccess` must be restored after start)
 
 _Details: TBD_
 
@@ -223,3 +223,4 @@ Either way:
 | 2026-12-27 | People get their own block page at `/people/<id>/` (canvas etc.; empty = classic page) plus a fixed `/people/<id>/works/` (profile + projects grid), linked by a Page · Works switch. New blocks: Works grid, Profile |
 | 2026-12-27 | Site settings entry (`settings/site/index.md`): shortcuts (`/setayesh` → Astro redirects, checked against existing addresses) and favicon (SVG as is, PNG → 64 px + 180 px) |
 | 2026-12-27 | Hide = one "hidden" checkbox for projects, pieces, people, pages (stored as `draft: true`); not built, still shown in the local preview with a note |
+| 2026-12-27 | Cutover: echulchul.art serves the static site; Wagtail kept stopped with full backup, rollback in `docs/CUTOVER.md`; test.echulchul.art forwards to echulchul.art; Publish goes live directly |

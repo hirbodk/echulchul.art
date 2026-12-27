@@ -68,7 +68,8 @@ itself if it isn't running. Stop with Ctrl+C.
   to a person…). Shows the error if something is wrong.
 - **Publish**: Check → commit the content folders (`site/src/content`,
   `site/src/lettering`, `site/public/sketches`) → sync → push. Nothing else in
-  the repo is committed. The online site rebuilds itself after a push.
+  the repo is committed. **echulchul.art** rebuilds itself within about 5
+  minutes of a push: Publish goes live.
 
 If two people changed the same line, Publish stops and lists the file. Nothing
 is overwritten: your change stays in a local commit. Ask for help merging.
