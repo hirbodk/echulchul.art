@@ -224,4 +224,4 @@ Either way:
 | 2026-12-27 | Site settings entry (`settings/site/index.md`): shortcuts (`/setayesh` → Astro redirects, checked against existing addresses) and favicon (SVG as is, PNG → 64 px + 180 px) |
 | 2026-12-27 | Hide = one "hidden" checkbox for projects, pieces, people, pages (stored as `draft: true`); not built, still shown in the local preview with a note |
 | 2026-12-27 | Cutover: echulchul.art serves the static site; Wagtail kept stopped with full backup, rollback in `docs/CUTOVER.md`; test.echulchul.art forwards to echulchul.art; Publish goes live directly |
-| 2026-12-27 | `setayesh.echulchul.art` / `hirbod.echulchul.art` → people pages: cPanel subdomains sharing `~/subdomain-redirects/` (`deploy/subdomain-redirects.htaccess`); certificates via cPanel → Namecheap SSL |
+| 2026-12-27 | `setayesh.echulchul.art` / `hirbod.echulchul.art` → people pages: cPanel subdomains sharing `~/subdomain-redirects/` (`deploy/subdomain-redirects.htaccess`); Let's Encrypt certificates via acme.sh on the server (Namecheap SSL only covers certificates already in the account) |

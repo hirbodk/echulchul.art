@@ -3,7 +3,7 @@
 # setayesh.echulchul.art and hirbod.echulchul.art (cPanel subdomains). The path is
 # kept: setayesh.echulchul.art/works → echulchul.art/people/setayesh/works.
 # New one: add the subdomain in cPanel with document root "subdomain-redirects",
-# add two lines here, copy this file to the server, install its certificate.
+# add two lines here, copy this file to the server, issue its certificate (docs/CUTOVER.md → Certificates).
 RewriteEngine On
 # certificate checks (Namecheap SSL) must reach this folder itself
 RewriteRule ^\.well-known/ - [L]

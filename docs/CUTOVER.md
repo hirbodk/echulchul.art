@@ -75,3 +75,19 @@ If the files themselves were lost: restore the full backup in cPanel
 Namecheap's free hosting certificates renew by themselves (echulchul.art was
 renewed 2026-12-22, valid until 2027-07-08). They belong to the domain, not to a
 folder, so switching sites does not affect them.
+
+`setayesh.echulchul.art` and `hirbod.echulchul.art` use **Let's Encrypt**
+instead: Namecheap's SSL page lists only certificates already in the Namecheap
+account, and none exist for new subdomains. Set up 2026-12-27 with
+[acme.sh](https://github.com/acmesh-official/acme.sh) (GPL) in `~/.acme.sh`
+on the server:
+
+- cron `3 3,9,15,21 * * * ~/.acme.sh/acme.sh --cron …` renews each certificate
+  about 30 days before it expires (90-day certificates) and installs it through
+  cPanel (`cpanel_uapi` deploy hook).
+- Validation uses `http://<sub>/.well-known/acme-challenge/` in
+  `~/subdomain-redirects`; the redirect `.htaccess` must keep `.well-known` open.
+- Status: `~/.acme.sh/acme.sh --list`. Add one:
+  `~/.acme.sh/acme.sh --issue -d NEW.echulchul.art -w ~/subdomain-redirects`, then
+  `~/.acme.sh/acme.sh --deploy -d NEW.echulchul.art --deploy-hook cpanel_uapi`.
+- Remove one: `~/.acme.sh/acme.sh --remove -d NEW.echulchul.art` (stops renewal).
