@@ -1,5 +1,6 @@
 // @ts-check
 import { defineConfig, fontProviders } from 'astro/config';
+import { shortcutRedirects } from './src/lib/shortcuts.mjs';
 
 // Fonts are downloaded at build time and served from our own domain
 // (no requests to Google from visitors' browsers).
@@ -29,6 +30,8 @@ const sketchesInDev = {
 export default defineConfig({
   site: 'https://echulchul.art',
   vite: { plugins: [sketchesInDev] },
+  // /setayesh → /people/setayesh etc., edited in the admin under Site settings
+  redirects: shortcutRedirects(new URL('./src/content/', import.meta.url)),
   fonts: [
     { provider: google, name: 'IM Fell English', cssVariable: '--font-display', styles: ['normal', 'italic'], fallbacks: ['serif'] },
     { provider: google, name: 'Cormorant Garamond', cssVariable: '--font-body', weights: [300, 400, 600], styles: ['normal', 'italic'], fallbacks: ['serif'] },

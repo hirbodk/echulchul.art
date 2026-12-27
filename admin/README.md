@@ -37,6 +37,10 @@ itself if it isn't running. Stop with Ctrl+C.
 - **New blocks:** **Works grid** (projects of a person, everyone, or one
   collection; optionally the pieces too) and **Profile** (photo, name, role, bio,
   links). Both can go on any page; on a person's page "this page's person" is the default.
+- **Site settings** (bottom of the left list): **shortcuts** such as
+  `/setayesh` → `/people/setayesh` (or to a full `https://…` link). Check refuses
+  a name the site already uses (`works`, `about`, …). The live preview only picks
+  up new shortcuts after a restart of the admin; the online site after Publish.
 - **Middle:** the fields and the blocks. Click a block to open it; drag `⠿`
   or use ↑ ↓ to reorder. **Save** with the button or ⌘S.
 - **Right:** live preview of the page (reloads after saving).

@@ -162,6 +162,7 @@ function slugify(s) {
 async function createEntry(collection, { title, template, project }) {
   const def = collections[collection];
   if (!def) throw httpError(400, 'unknown collection');
+  if (def.single) throw httpError(400, 'this has only one entry');
   if (!title?.trim()) throw httpError(400, 'title is required');
   let id = slugify(title);
   for (let n = 2; existsSync(entryFile(collection, id)); n++) id = `${slugify(title)}-${n}`;
@@ -275,7 +276,7 @@ async function buildCheck() {
       return { ok: true };
     } catch (e) {
       const out = clean((e.stdout ?? '') + '\n' + (e.stderr ?? ''));
-      const lines = out.split('\n');
+      const lines = out.split('\n').filter((l) => !/^\s+at /.test(l)); // drop stack traces
       const i = lines.findIndex((l) => /error/i.test(l));
       return { ok: false, out: lines.slice(Math.max(0, i - 2), i + 25).join('\n') || out.slice(-4000) };
     } finally { building = null; }

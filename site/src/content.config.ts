@@ -87,4 +87,14 @@ const pages = defineCollection({
     }),
 });
 
-export const collections = { people, collections: collectionTags, projects, pieces, pages };
+// Site-wide options: one entry, settings/site/index.md
+const settings = defineCollection({
+  loader: folder('settings'),
+  schema: z.object({
+    title: z.string(),
+    /** short addresses, turned into redirects by astro.config.mjs (src/lib/shortcuts.mjs) */
+    shortcuts: z.array(z.object({ from: z.string(), to: z.string() })).default([]),
+  }),
+});
+
+export const collections = { people, collections: collectionTags, projects, pieces, pages, settings };

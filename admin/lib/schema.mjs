@@ -200,6 +200,20 @@ export const collections = {
   },
 };
 
+// Site-wide options: a single entry (settings/site/index.md), no "+ new".
+collections.settings = {
+  label: 'Site settings', folder: true, single: true,
+  fields: [
+    f('shortcuts', 'list', {
+      label: 'shortcuts: /from → to (e.g. /setayesh → /people/setayesh)',
+      of: f('shortcut', 'object', { fields: [
+        f('from', 'string', { placeholder: 'setayesh (one word: a–z, 0–9, -)' }),
+        f('to', 'string', { placeholder: '/people/setayesh or https://…' }),
+      ] }),
+    }),
+  ],
+};
+
 // Templates = starting block lists. Every block here must already be valid.
 export const templates = {
   performance: {
@@ -223,7 +237,7 @@ export const templates = {
 /** JSON-safe version for the browser (drops functions). */
 export function describe() {
   const cols = Object.fromEntries(
-    Object.entries(collections).map(([k, v]) => [k, { label: v.label, folder: v.folder, fields: v.fields, blocks: !!v.blocks, blocksNote: v.blocksNote ?? null, body: v.body ?? null }]),
+    Object.entries(collections).map(([k, v]) => [k, { label: v.label, folder: v.folder, fields: v.fields, blocks: !!v.blocks, blocksNote: v.blocksNote ?? null, body: v.body ?? null, single: !!v.single }]),
   );
   return { collections: cols, blockTypes, templates, canvasItemFields };
 }

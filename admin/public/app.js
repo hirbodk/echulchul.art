@@ -304,7 +304,7 @@ function renderSidebar() {
     const orphans = name === 'pieces' ? (S.entries.pieces ?? []).filter((x) => !projectIds.has(x.project)) : null;
     if (orphans && !orphans.length) continue;
     nav.append(h('h3', {}, orphans ? 'Pieces without a project' : def.label,
-      !orphans && h('button', { title: `New in ${def.label}`, onclick: () => newDialog(name) }, '+')));
+      !orphans && !def.single && h('button', { title: `New in ${def.label}`, onclick: () => newDialog(name) }, '+')));
     const ul = h('ul');
     const items = S.entries[name] ?? [];
     const link = (col, x, sub = false) => h('li', { class: sub ? 'sub' : '' }, h('a', {
