@@ -13,10 +13,9 @@ blocks:
       - layout: text
         side: left
         title: true
-        text: ""
         image: ./01.jpg
         alt: talisman, image 1
-        fit: contain
+        fit: cover
       - layout: full
         image: ./02.jpg
         alt: talisman, image 2
