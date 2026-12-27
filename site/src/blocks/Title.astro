@@ -3,7 +3,7 @@ import type { Block } from '../lib/blocks-schema';
 export interface TitleMeta {
   title: string;
   year?: number;
-  people?: { id: string; title: string }[];
+  people?: { id: string; title: string; hidden?: boolean }[];
   project?: { id: string; title: string };
   tags?: { id: string; title: string }[];
   /** id of the person whose page this is (people pages) */
@@ -17,7 +17,7 @@ const { block, meta } = Astro.props;
   <h1>{block.text ?? meta.title}</h1>
   {(meta.year || meta.people?.length) && (
     <p class="label meta">
-      {meta.people?.map((p, i) => <>{i > 0 && ', '}<a href={`/people/${p.id}`}>{p.title}</a></>)}
+      {meta.people?.map((p, i) => <>{i > 0 && ', '}{p.hidden ? p.title : <a href={`/people/${p.id}`}>{p.title}</a>}</>)}
       {meta.year && meta.people?.length ? ' · ' : ''}{meta.year}
     </p>
   )}

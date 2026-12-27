@@ -4,6 +4,9 @@
 
 const f = (key, kind, extra = {}) => ({ key, kind, label: extra.label ?? key, ...extra });
 
+// stored as `draft: true`; hidden entries stay in git and come back when unticked
+const hidden = f('draft', 'boolean', { label: 'hidden (not on the site, kept here)' });
+
 const pct = (key, extra) => f(key, 'number', { step: 0.1, ...extra });
 const positions = ['top-left', 'top-right', 'bottom-left', 'bottom-right', 'center'];
 const photoFields = [
@@ -157,7 +160,7 @@ export const collections = {
     fields: [
       f('title', 'string', { required: true }), f('year', 'number'), f('summary', 'string'),
       f('people', 'refs', { collection: 'people' }), f('collections', 'refs', { collection: 'collections' }),
-      f('cover', 'image'), pageBackground, f('order', 'number'), f('draft', 'boolean', { label: 'draft (hidden)' }),
+      f('cover', 'image'), pageBackground, f('order', 'number'), hidden,
     ],
     blocks: true,
   },
@@ -167,7 +170,7 @@ export const collections = {
       f('title', 'string', { required: true }), f('project', 'ref', { collection: 'projects', required: true }),
       f('artists', 'refs', { collection: 'people' }), f('year', 'number'), f('thumbnail', 'image'),
       f('excerpt', 'string'), f('template', 'readonly'), pageBackground, f('order', 'number'),
-      f('draft', 'boolean', { label: 'draft (hidden)' }),
+      hidden,
     ],
     blocks: true,
   },
@@ -178,7 +181,7 @@ export const collections = {
     fields: [
       f('title', 'string', { required: true, label: 'name' }), f('role', 'string'), f('photo', 'image'),
       f('links', 'list', { label: 'links (Instagram, website, mailto:…)', of: f('link', 'object', { fields: [f('label', 'string'), f('url', 'string', { placeholder: 'https://… or mailto:…' })] }) }),
-      f('order', 'number'),
+      f('order', 'number'), hidden,
       f('theme', 'select', { options: ['dark', 'collage'], default: 'dark', label: 'theme (own page)' }),
       f('header', 'boolean', { default: true, label: 'show header (own page)' }), pageBackground,
     ],
@@ -195,6 +198,7 @@ export const collections = {
     fields: [
       f('title', 'string', { required: true }), f('theme', 'select', { options: ['dark', 'collage'], default: 'dark' }),
       f('header', 'boolean', { default: true, label: 'show header' }), pageBackground,
+      f('draft', 'boolean', { label: 'hidden (not on the site; the home page always shows)' }),
     ],
     blocks: true,
   },

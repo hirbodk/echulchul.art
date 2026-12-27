@@ -11,8 +11,10 @@ interface Props {
   header?: boolean;
   /** full-screen photo behind the whole page */
   background?: { image: ImageMetadata; dim: number; grayscale: boolean; blur: number };
+  /** hidden entry: only reaches the local preview, where it gets a note */
+  hidden?: boolean;
 }
-const { title, description, theme = 'dark', header = true, background } = Astro.props;
+const { title, description, theme = 'dark', header = true, background, hidden = false } = Astro.props;
 const bgFilter = [background?.blur ? `blur(${background.blur}px)` : '', background?.grayscale ? 'grayscale(100%)' : '']
   .filter(Boolean).join(' ');
 const fullTitle = title === 'echulchul' ? 'echulchul' : `${title} · echulchul`;
@@ -59,6 +61,7 @@ const nav = [
         </nav>
       </header>
     )}
+    {hidden && <p class="hidden-note label">hidden · not on the published site</p>}
     <main>
       <slot />
     </main>

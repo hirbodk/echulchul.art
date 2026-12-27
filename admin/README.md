@@ -37,6 +37,11 @@ itself if it isn't running. Stop with Ctrl+C.
 - **New blocks:** **Works grid** (projects of a person, everyone, or one
   collection; optionally the pieces too) and **Profile** (photo, name, role, bio,
   links). Both can go on any page; on a person's page "this page's person" is the default.
+- **Hidden:** tick **hidden** on a project, piece, person or page to take it off
+  the site without deleting it (greyed out in the list; untick + Publish brings it
+  back). Pieces of a hidden project are hidden too. The admin preview still shows
+  hidden pages, with a note. Links pointing at a hidden page (e.g. on a canvas or
+  a shortcut) lead to "not found" until it is shown again.
 - **Site settings** (bottom of the left list): **shortcuts** such as
   `/setayesh` → `/people/setayesh` (or to a full `https://…` link). Check refuses
   a name the site already uses (`works`, `about`, …). The live preview only picks

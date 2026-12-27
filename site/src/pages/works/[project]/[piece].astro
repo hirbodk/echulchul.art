@@ -20,7 +20,7 @@ const prev = siblings[i - 1];
 const next = siblings[i + 1];
 const hasTitle = showsTitle(blocks);
 ---
-<Base background={piece.data.background} title={title} description={excerpt}>
+<Base background={piece.data.background} title={title} description={excerpt} hidden={piece.data.draft || project.data.draft}>
   {!hasTitle && <h1 class="sr-only">{title}</h1>}
   <Blocks blocks={blocks} meta={{ title, year, people, project: { id: project.id, title: project.data.title } }} />
   <nav class="wrap pager label" aria-label="More from this project">

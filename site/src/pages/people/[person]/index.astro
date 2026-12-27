@@ -15,13 +15,13 @@ const { title, theme, header, background, blocks } = person.data;
 const meta = { title, person: person.id };
 ---
 {blocks.length > 0 ? (
-  <Base title={title} theme={theme} header={header} background={background}>
+  <Base title={title} theme={theme} header={header} background={background} hidden={person.data.draft}>
     <PersonNav person={person} current="page" />
     {!showsTitle(blocks, person.id) && <h1 class="sr-only">{title}</h1>}
     <Blocks blocks={blocks} meta={meta} />
   </Base>
 ) : (
-  <Base title={title}>
+  <Base title={title} hidden={person.data.draft}>
     <PersonProfile person={person} h1 />
     <div class="section"><Works block={{ type: 'works', pieces: true }} meta={meta} /></div>
   </Base>

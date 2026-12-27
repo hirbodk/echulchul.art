@@ -12,7 +12,7 @@ export async function getStaticPaths() {
 const { person } = Astro.props;
 const ownPage = person.data.blocks.length > 0;
 ---
-<Base title={ownPage ? `${person.data.title} · Works` : person.data.title}>
+<Base title={ownPage ? `${person.data.title} · Works` : person.data.title} hidden={person.data.draft}>
   {ownPage && <PersonNav person={person} current="works" />}
   <PersonProfile person={person} h1 />
   <div class="section">

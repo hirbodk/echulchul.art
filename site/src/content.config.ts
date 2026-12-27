@@ -20,6 +20,8 @@ const people = defineCollection({
       /** e.g. Instagram, website, email (mailto:) */
       links: z.array(z.object({ label: z.string(), url: z.string() })).default([]),
       order: z.number().default(0),
+      /** hidden: not on the site, kept in git ("hidden" in the admin) */
+      draft: z.boolean().default(false),
       // Optional own page at /people/<id>/ (canvas, text, …). Without blocks that
       // address shows the classic profile + works; /people/<id>/works/ always does.
       theme: z.enum(['dark', 'collage']).default('dark'),
@@ -82,6 +84,8 @@ const pages = defineCollection({
       title: z.string(),
       theme: z.enum(['dark', 'collage']).default('dark'),
       header: z.boolean().default(true),
+      /** hidden: not on the site (the home page is always shown) */
+      draft: z.boolean().default(false),
       background: pageBackgroundSchema(image),
       blocks: blocksSchema(image),
     }),

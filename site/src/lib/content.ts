@@ -10,11 +10,20 @@ export type Tag = CollectionEntry<'collections'>;
 const byOrder = <T extends { data: { order: number; title: string } }>(a: T, b: T) =>
   a.data.order - b.data.order || a.data.title.localeCompare(b.data.title);
 
+// Hidden entries (`draft: true`, "hidden" in the admin) are left out of the built
+// site but kept in git. The local preview (astro dev) still shows them, marked hidden.
+type Hideable = { data: { draft?: boolean } };
+export const shown = (e: Hideable | undefined) => !!e && (import.meta.env.DEV || !e.data.draft);
+
 export const getProjects = async () =>
-  (await getCollection('projects', (p) => !p.data.draft)).sort(byOrder);
-export const getPieces = async () =>
-  (await getCollection('pieces', (p) => !p.data.draft)).sort(byOrder);
-export const getPeople = async () => (await getCollection('people')).sort(byOrder);
+  (await getCollection('projects', shown)).sort(byOrder);
+/** pieces of a hidden project are hidden too */
+export const getPieces = async () => {
+  const projects = new Set((await getProjects()).map((p) => p.id));
+  return (await getCollection('pieces', (p) => shown(p) && projects.has(p.data.project.id))).sort(byOrder);
+};
+export const getPeople = async () => (await getCollection('people', shown)).sort(byOrder);
+export const getPages = async () => getCollection('pages', shown);
 export const getTags = async () => (await getCollection('collections')).sort(byOrder);
 
 export const piecesOf = async (projectId: string) =>
@@ -44,12 +53,12 @@ export const url = {
 export const md = (s: string) => marked.parse(s, { async: false }) as string;
 export const mdInline = (s: string) => marked.parseInline(s, { async: false }) as string;
 
-/** Resolve references to { id, title } for display. */
+/** Resolve references to { id, title, hidden } for display (hidden: show the name, no link). */
 export async function named<C extends 'people' | 'collections' | 'projects'>(
   collection: C, refs: { id: string }[],
 ) {
   return Promise.all(refs.map(async (r) => {
     const e = await getEntry(collection, r.id);
-    return { id: r.id, title: (e?.data as { title: string } | undefined)?.title ?? r.id };
+    return { id: r.id, title: (e?.data as { title: string } | undefined)?.title ?? r.id, hidden: !shown(e as Hideable | undefined) };
   }));
 }

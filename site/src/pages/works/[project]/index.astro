@@ -14,7 +14,7 @@ const tags = await named('collections', project.data.collections);
 const pieces = await piecesOf(project.id);
 const hasTitle = showsTitle(blocks);
 ---
-<Base background={project.data.background} title={title} description={summary}>
+<Base background={project.data.background} title={title} description={summary} hidden={project.data.draft}>
   {!hasTitle && <h1 class="sr-only">{title}</h1>}
   <Blocks blocks={blocks} meta={{ title, year, people, tags }} />
   <div class="after-blocks"><WorkRows pieces={pieces} heading="Pieces" /></div>

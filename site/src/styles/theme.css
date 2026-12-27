@@ -144,3 +144,9 @@ main { padding-bottom: 6rem; }
 .page-bg img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.04); }
 .page-bg-dim { position: absolute; inset: 0; background: var(--bg); }
 .has-bg .site-footer { background: rgba(10, 10, 8, 0.6); }
+
+/* marks a hidden entry in the local preview (hidden entries are not built for the site) */
+.hidden-note {
+  position: fixed; left: 50%; bottom: 1rem; transform: translateX(-50%); z-index: 50;
+  padding: .45rem .9rem; background: #3a1d12; color: #f0c9a8; border: 1px solid #a0522d;
+}
