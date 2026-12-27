@@ -3,6 +3,7 @@ title: Night Quarters
 summary: Night Quarters is a thirty day collective writing experiment initiated by Jahika, who invited five other writers, including Setayesh Ghasemi, to take part in th
 people:
   - setayesh
+  - hiri
 collections: []
 cover: ./01.jpg
 order: 0
