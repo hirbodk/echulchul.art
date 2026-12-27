@@ -30,7 +30,7 @@ ffmpeg -i ~/Desktop/my-recording.wav -af silenceremove=start_periods=1:start_thr
 
 **3. Add the block** in the admin:
 
-1. Open Pieces → Xatoxal II.
+1. Under Projects, unfold **Sonic Sculptures** and open Xatoxal II.
 2. At the bottom of Blocks, choose **Instrument (number keys play sounds)** and click **+ add block**.
 3. Folder: `xatoxal-2`. Number of notes: how many WAVs you have.
 4. Keep it directly below the slides block, then **Save**.
