@@ -1,0 +1,18 @@
+# Personal subdomains → people pages on echulchul.art.
+# Lives on the server as ~/subdomain-redirects/.htaccess, the shared document root of
+# setayesh.echulchul.art and hirbod.echulchul.art (cPanel subdomains). The path is
+# kept: setayesh.echulchul.art/works → echulchul.art/people/setayesh/works.
+# New one: add the subdomain in cPanel with document root "subdomain-redirects",
+# add two lines here, copy this file to the server, install its certificate.
+RewriteEngine On
+RewriteCond %{REQUEST_URI} !^/\.well-known/
+
+RewriteCond %{HTTP_HOST} ^(www\.)?setayesh\. [NC]
+RewriteRule ^(.*)$ https://echulchul.art/people/setayesh/$1 [R=301,L]
+
+RewriteCond %{HTTP_HOST} ^(www\.)?hirbod\. [NC]
+RewriteRule ^(.*)$ https://echulchul.art/people/hiri/$1 [R=301,L]
+
+# anything else that lands here
+RewriteCond %{REQUEST_URI} !^/\.well-known/
+RewriteRule ^ https://echulchul.art/ [R=302,L]
