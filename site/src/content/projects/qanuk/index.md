@@ -6,9 +6,9 @@ collections:
   - sound-art
 cover: ./screenshot-2026-12-26-at-18-38-20.png
 blocks:
-  - type: canvas
-    aspect: 16/9
-    items: []
+  - type: image
+    width: contained
+    image: ./screenshot-2026-12-26-at-18-38-20.png
   - type: title
   - type: credits
     items:
@@ -22,4 +22,7 @@ blocks:
   - type: gallery
     layout: column
     images: []
+  - type: audio
+    url: "https://soundcloud.com/xatoxal/xatoxal_qanuk-0x4603202864 "
+    title: QANUK-0x4603202864
 ---
