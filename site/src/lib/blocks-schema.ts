@@ -128,6 +128,15 @@ export function blocksSchema(image: ImageFn) {
     phone: z.enum(['live', 'still']).default('still'),
   });
 
+  // Recorded notes played with the number keys (or by tapping the numbers).
+  const instrument = z.object({
+    type: z.literal('instrument'),
+    /** folder name in public/sounds/, holding 1.wav, 2.wav, … */
+    sounds: z.string(),
+    /** how many notes (one key and one file each) */
+    notes: z.number().int().min(1).max(9),
+  });
+
   // Full-screen slides (Katya-style project pages): each slide fills the screen.
   const photo = z.object({
     image: image(),
@@ -193,7 +202,7 @@ export function blocksSchema(image: ImageFn) {
   });
 
   return z
-    .array(z.discriminatedUnion('type', [canvas, text, title, img, gallery, video, audio, credits, sketch, slides, works, profile, embed]))
+    .array(z.discriminatedUnion('type', [canvas, text, title, img, gallery, video, audio, credits, sketch, instrument, slides, works, profile, embed]))
     .default([]);
 }
 

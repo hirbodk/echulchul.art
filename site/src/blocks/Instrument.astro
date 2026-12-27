@@ -1,0 +1,32 @@
+---
+// Playable instrument: number keys 1–9 (or tapping the numbers) play recorded notes.
+// Samples: public/sounds/<sounds>/1.wav, 2.wav, … one file per note.
+import type { Block } from '../lib/blocks-schema';
+interface Props { block: Extract<Block, { type: 'instrument' }> }
+const { block } = Astro.props;
+const notes = Array.from({ length: block.notes }, (_, i) => i + 1);
+---
+<div class="instrument" role="group" aria-label="Play the instrument with number keys" data-instrument={block.sounds}>
+  {notes.map((n) => <button type="button" data-note={n} aria-label={`Note ${n}`}>{n}</button>)}
+</div>
+
+<script>import '../lib/instrument';</script>
+
+<style>
+  /* stays at the bottom of the screen while the photo slide above is in view */
+  .instrument {
+    position: sticky; bottom: 0; z-index: 5; margin-top: 0;
+    display: flex; justify-content: center; gap: .4rem; padding: .8rem var(--pad);
+    pointer-events: none;
+  }
+  button {
+    pointer-events: auto; cursor: pointer; width: 2.75rem; height: 2.75rem;
+    font-family: var(--font-mono); font-size: .85rem; color: var(--fg);
+    background: rgba(10, 10, 8, .85); border: 1px solid var(--border); border-radius: 50%;
+    touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+    transition: color .25s, border-color .25s, background-color .25s;
+  }
+  button:hover { color: var(--accent); }
+  button.on { color: var(--bg); background: var(--accent); border-color: var(--accent); transition-duration: 0s; }
+  button:disabled { opacity: .3; cursor: default; }
+</style>

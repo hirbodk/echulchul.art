@@ -21,7 +21,7 @@ const LETTERING = path.join(SITE, 'src/lettering');
 const HOST = '127.0.0.1';
 const PORT = Number(process.env.ADMIN_PORT ?? 4322);
 const PREVIEW_PORT = 4321;
-const PUBLISH_PATHS = ['site/src/content', 'site/src/lettering', 'site/public/sketches'];
+const PUBLISH_PATHS = ['site/src/content', 'site/src/lettering', 'site/public/sketches', 'site/public/sounds'];
 
 const SLUG = /^[a-z0-9][a-z0-9-]*$/;
 const MAX_UPLOAD = 80 * 1024 * 1024;

@@ -359,6 +359,7 @@ function summary(b) {
     case 'video': case 'audio': return b.url ?? '';
     case 'credits': return (b.items ?? []).map((i) => i.label).join(', ');
     case 'sketch': return b.src ?? '';
+    case 'instrument': return b.sounds ?? '';
     case 'works': return [b.person === 'all' ? 'everyone' : b.person, b.collection, b.limit && `max ${b.limit}`].filter(Boolean).join(' · ');
     case 'profile': return b.person ?? '';
     default: return '';

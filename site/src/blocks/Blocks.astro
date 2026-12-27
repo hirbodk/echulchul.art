@@ -10,6 +10,7 @@ import Video from './Video.astro';
 import Audio from './Audio.astro';
 import Credits from './Credits.astro';
 import Sketch from './Sketch.astro';
+import Instrument from './Instrument.astro';
 import Embed from './Embed.astro';
 import Slides from './Slides.astro';
 import Works from './Works.astro';
@@ -33,6 +34,7 @@ const { blocks, meta } = Astro.props;
       case 'audio': return <Audio block={block} />;
       case 'credits': return <Credits block={block} />;
       case 'sketch': return <Sketch block={block} />;
+      case 'instrument': return <Instrument block={block} />;
       case 'slides': return <Slides block={block} meta={meta} />;
       case 'works': return <Works block={block} meta={meta} />;
       case 'profile': return <Profile block={block} meta={meta} />;
@@ -44,6 +46,8 @@ const { blocks, meta } = Astro.props;
 <style>
   /* a canvas at the very top sits flush under the header */
   .blocks > :global(:is(.canvas, .slides):first-child) { margin-top: 0; }
+  /* the instrument's keys lie over the bottom of the slide above */
+  .blocks > :global(.slides + .instrument) { margin-top: 0; }
   /* slides sit flush against each other and against a canvas */
   .blocks > :global(.slides + .slides) { margin-top: 0; }
 </style>

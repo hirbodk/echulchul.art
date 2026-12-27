@@ -136,6 +136,13 @@ export const blockTypes = {
       f('phone', 'select', { options: ['still', 'live'], default: 'still', label: 'on phones' }),
     ],
   },
+  instrument: {
+    label: 'Instrument (number keys play sounds)',
+    fields: [
+      f('sounds', 'string', { required: true, label: 'folder in site/public/sounds (1.wav, 2.wav, …)' }),
+      f('notes', 'number', { required: true, default: 5, label: 'number of notes (1–9)' }),
+    ],
+  },
   works: {
     label: 'Works grid (projects)',
     fields: [

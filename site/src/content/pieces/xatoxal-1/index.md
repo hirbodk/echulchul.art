@@ -20,4 +20,7 @@ blocks:
 
           **Material** Clay<br>
           **Maker** Hiri
+  - type: instrument
+    sounds: xatoxal-1
+    notes: 5
 ---
