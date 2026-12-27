@@ -20,8 +20,8 @@ blocks:
       - type: drawing
         src: file-1
         label: xatoxal
-        x: 63.4
-        y: 37.1
+        x: 4.8
+        y: 32.7
         width: 10.5
         rotate: 0
         z: 2
@@ -30,13 +30,18 @@ blocks:
       - type: drawing
         src: akkadian-cuneiform-noto-sans
         label: imhullu
-        x: 38.1
-        y: 4.7
+        x: 20.9
+        y: 5.5
         width: 20
         rotate: 0
         z: 2
         color: "#d9c9a3"
         link: /works/imhullu
+        mobile:
+          x: 21.1
+          y: 6.2
+          width: 20
+          rotate: 0
       - type: image
         image: ./2026-12-27-00-06-48-dithered-1.png
         x: 2.1
@@ -45,13 +50,33 @@ blocks:
         rotate: 360
         z: 2
       - type: drawing
-        src: snowflake-1
-        label: xatoxal
-        x: 43.8
-        y: 59.7
-        width: 10.5
+        src: tattoo
+        label: qanuk
+        x: 27.7
+        y: 52
+        width: 14.5
         rotate: 0
         z: 2
         color: "#d9c9a3"
-        link: /works/xatoxal
+        link: /works/qanuk
+        mobile:
+          x: 24
+          y: 61.1
+          width: 14.4
+          rotate: 0
+      - type: drawing
+        src: qanuk-snowflake
+        label: qanuk
+        x: 47
+        y: 21.3
+        width: 14.5
+        rotate: 0
+        z: 2
+        color: "#d9c9a3"
+        link: /works/qanuk
+        mobile:
+          x: 23.5
+          y: 33.2
+          width: 14.4
+          rotate: 0
 ---
