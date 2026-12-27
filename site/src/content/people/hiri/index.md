@@ -17,21 +17,31 @@ blocks:
         rotate: 0
         z: 2
         hoverColor: "#eb0000"
+        mobile:
+          x: -45.9
+          y: -3.3
+          width: 103.7
+          rotate: 0
       - type: drawing
         src: file-1
         label: xatoxal
-        x: 4.8
-        y: 32.7
+        x: 4.4
+        y: 45.2
         width: 10.5
         rotate: 0
         z: 2
         color: "#d9c9a3"
         link: /works/xatoxal
+        mobile:
+          x: 4.3
+          y: 41.2
+          width: 10.4
+          rotate: 0
       - type: drawing
         src: akkadian-cuneiform-noto-sans
         label: imhullu
-        x: 20.9
-        y: 5.5
+        x: 18.8
+        y: 17.5
         width: 20
         rotate: 0
         z: 2
@@ -51,14 +61,14 @@ blocks:
         z: 2
       - type: drawing
         src: tattoo
-        label: qanuk
-        x: 27.7
-        y: 52
+        label: xaal
+        x: 24.5
+        y: 56.9
         width: 14.5
         rotate: 0
         z: 2
         color: "#d9c9a3"
-        link: /works/qanuk
+        link: /works/xaal
         mobile:
           x: 24
           y: 61.1
@@ -67,16 +77,16 @@ blocks:
       - type: drawing
         src: qanuk-snowflake
         label: qanuk
-        x: 47
-        y: 21.3
+        x: 46.3
+        y: 35.8
         width: 14.5
         rotate: 0
         z: 2
         color: "#d9c9a3"
         link: /works/qanuk
         mobile:
-          x: 23.5
-          y: 33.2
+          x: 33.3
+          y: 31.8
           width: 14.4
           rotate: 0
 ---
