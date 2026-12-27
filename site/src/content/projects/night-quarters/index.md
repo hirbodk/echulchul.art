@@ -15,7 +15,7 @@ blocks:
         title: true
         text: |-
           **Xabgah (خوابگاه)** is a thirty day collective writing experiment initiated by Jahika, who invited five other writers, including Setayesh and Hirbod, to take part in the project.
-
+           
           Every night, at the same fixed hour, all six participants simultaneously described the place where the author sleeps. Written in parallel and without communication during the process, the texts gradually shaped a shared space through language and time.
 
           The result was published as an artist book.
