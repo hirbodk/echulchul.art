@@ -11,17 +11,12 @@ blocks:
     items:
       - type: image
         image: ./abstract-black-gray-grunge-texture-pattern-background.jpg
-        x: -45.8
-        y: -3.2
+        x: -0.6
+        y: -7.6
         width: 103.6
         rotate: 0
         z: 2
         hoverColor: "#eb0000"
-        mobile:
-          x: -45.9
-          y: -3.3
-          width: 103.7
-          rotate: 0
       - type: drawing
         src: file-1
         label: xatoxal
