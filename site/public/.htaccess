@@ -1,9 +1,12 @@
 # For Apache / LiteSpeed hosts (Namecheap). Cloudflare uses _headers instead.
 Options -Indexes
 
-# Always HTTPS (certificate checks under /.well-known/ may still use plain HTTP).
+# www.echulchul.art → echulchul.art, and always HTTPS
+# (certificate checks under /.well-known/ may still use plain HTTP).
 <IfModule mod_rewrite.c>
   RewriteEngine On
+  RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+  RewriteRule ^ https://%1%{REQUEST_URI} [R=301,L]
   RewriteCond %{HTTPS} !=on
   RewriteCond %{HTTP:X-Forwarded-Proto} !=https
   RewriteCond %{REQUEST_URI} !^/\.well-known/
