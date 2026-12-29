@@ -4,7 +4,7 @@ import { Image } from 'astro:assets';
 import { widths, quality } from '../lib/images';
 import type { Block } from '../lib/blocks-schema';
 import { lettering } from '../lib/lettering';
-import { mdInline } from '../lib/content';
+import { mdLines } from '../lib/content';
 
 type CanvasBlock = Extract<Block, { type: 'canvas' }>;
 interface Props { block: CanvasBlock; first?: boolean }
@@ -73,7 +73,7 @@ const rendered = items.map((item, i) => {
           <Image src={item.image} alt={item.link ? '' : (item.label ?? '')} widths={widths.tile} quality={quality}
             sizes={`${item.width}vw`} />
         )}
-        {item.type === 'text' && <span set:html={mdInline(item.text ?? '')} />}
+        {item.type === 'text' && <span set:html={mdLines(item.text ?? '')} />}
       </Tag>
     );
   })}

@@ -31,7 +31,7 @@ export const canvasItemFields = [
   f('type', 'select', { options: ['drawing', 'text', 'image'], required: true }),
   f('src', 'lettering', { label: 'drawing', showIf: { type: 'drawing' } }),
   f('image', 'image', { showIf: { type: 'image' } }),
-  f('text', 'string', { showIf: { type: 'text' }, label: 'text (Markdown allowed)' }),
+  f('text', 'markdown', { showIf: { type: 'text' }, label: 'text (Enter = new line, Markdown allowed)' }),
   f('label', 'string', { label: 'accessible name (what it says / shows)' }),
   f('link', 'string', { placeholder: '/works/…' }),
   pct('x', { label: 'x %' }),

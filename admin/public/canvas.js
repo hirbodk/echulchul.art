@@ -112,7 +112,8 @@ export function openCanvasEditor(block, ctx) {
       if (it.type === 'drawing') el.innerHTML = await svgOf(it.src);
       else if (it.type === 'image') el.append(h('img', { src: imgUrl(it.image, ctx), alt: '' }));
       else {
-        el.innerHTML = esc(it.text);
+        // line breaks as on the site: Enter or <br>
+        el.innerHTML = esc(it.text).replace(/&lt;br\s*\/?&gt;|\r?\n/gi, '<br>');
         const fam = { display: 'Georgia, serif', body: 'Georgia, serif', mono: 'Courier, monospace', hand: 'cursive' }[it.font] ?? 'Georgia, serif';
         Object.assign(el.style, { fontSize: `${it.size ?? 1.4}cqw`, fontFamily: fam });
       }

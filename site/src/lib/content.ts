@@ -52,6 +52,8 @@ export const url = {
 
 export const md = (s: string) => marked.parse(s, { async: false }) as string;
 export const mdInline = (s: string) => marked.parseInline(s, { async: false }) as string;
+/** Inline Markdown where every new line is a line break (canvas text). */
+export const mdLines = (s: string) => marked.parseInline(s, { async: false, breaks: true }) as string;
 
 /** Resolve references to { id, title, hidden } for display (hidden: show the name, no link). */
 export async function named<C extends 'people' | 'collections' | 'projects'>(
