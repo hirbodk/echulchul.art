@@ -26,7 +26,7 @@ blocks:
         rotate: 0
         z: 2
         color: "#d9c9a3"
-        link: /works/xatoxal
+        link: /works/sonic-ceramics
         mobile:
           x: 4.3
           y: 41.2

@@ -1,6 +1,6 @@
 ---
 title: Xatoxal V
-project: xatoxal
+project: sonic-ceramics
 artists: [hiri]
 thumbnail: ./photo.jpg
 excerpt: Clay wind instrument. (Draft text)

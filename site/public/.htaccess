@@ -63,3 +63,9 @@ ErrorDocument 404 /404.html
   RewriteRule ^works/gole/?$ /works/golem/ [R=301,L]
 </IfModule>
 # END old-site redirects
+
+# Renamed projects (their pieces keep their own names)
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule ^works/xatoxal(/.*)?$ /works/sonic-ceramics$1 [R=301,L]
+</IfModule>
