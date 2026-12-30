@@ -38,13 +38,22 @@ blocks:
   - type: credits
     items:
       - label: Performance
-        value: …
-      - label: Sound
-        value: …
-  - type: text
-    width: narrow
-    text: Text to come.
+        value: Hirbod, Nima
+      - label: Interactive Machine
+        value: Hirbod
   - type: gallery
     layout: column
-    images: []
+    images:
+      - image: ./photo-2026-12-26-18-34-23.jpg
+        alt: Photo 2026 12 26 18 34 23
+      - image: ./photo-2026-12-26-18-34-31.jpg
+        alt: Photo 2026 12 26 18 34 31
+      - image: ./photo-2026-12-26-18-34-32.jpg
+        alt: Photo 2026 12 26 18 34 32
+      - image: ./photo-2026-12-26-18-34-33.jpg
+        alt: Photo 2026 12 26 18 34 33
+      - image: ./photo-2026-12-26-18-34-34.jpg
+        alt: Photo 2026 12 26 18 34 34
+      - image: ./photo-2026-12-26-18-34-35.jpg
+        alt: Photo 2026 12 26 18 34 35
 ---
