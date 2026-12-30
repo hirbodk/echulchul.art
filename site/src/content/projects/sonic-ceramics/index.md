@@ -3,7 +3,7 @@ title: Sonic Ceramic Relics
 year: 2026
 summary: Clay wind instruments
 people: [hiri]
-collections: [clay]
+collections: [sound-art, clay, totem]
 cover: ./img-4739.png
 order: 0
 blocks:
