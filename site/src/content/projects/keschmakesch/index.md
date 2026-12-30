@@ -13,7 +13,7 @@ blocks:
     aspect: 16/9
     items:
       [
-        {type: image, image: ./screenshot-2026-12-26-at-18-37-08.png, x: 20.4, y: -0.5, width: 94.1, rotate: 0, z: 2},
+        {type: image, image: ./keschmakesch-cover.png, x: 20.4, y: -0.5, width: 94.1, rotate: 0, z: 2},
         {
             type: text,
             text: "KESCHMAKESCH investigates the unstable relationship between intention, control and resistance. One performer guides another through a series of portraits in an attempt to find “the portrait”, while a mechanical arm connected to a tree branch, activated by the guiding voice, simultaneously disturbs the drawing process.
@@ -32,7 +32,7 @@ blocks:
             font: body,
             color: "#e8e4d9"
           },
-        {type: image, image: ./image-gradient-generator-uwarp-design-2.png, x: 19.5, y: -350.9, width: 91.8, rotate: 0, z: 3}
+        {type: image, image: ./keschmakesch-cover.png, x: 19.5, y: -350.6, width: 91.8, rotate: 0, z: 3}
       ]
   - type: title
   - type: credits
