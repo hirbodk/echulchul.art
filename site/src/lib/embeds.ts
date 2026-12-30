@@ -9,6 +9,8 @@ document.querySelectorAll<HTMLButtonElement>('button[data-embed-src]').forEach((
     frame.setAttribute('allowfullscreen', '');
     frame.className = btn.className;
     frame.style.cssText = btn.style.cssText;
+    // Astro's scoped styles match on data-astro-cid-…: without it the player loses its size
+    for (const { name, value } of btn.attributes) if (name.startsWith('data-astro-cid')) frame.setAttribute(name, value);
     btn.replaceWith(frame);
   }, { once: true });
 });
