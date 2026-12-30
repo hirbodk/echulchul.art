@@ -35,6 +35,6 @@ blocks:
         font: body
         color: "#e8e4d9"
   - type: gallery
-    layout: column
+    layout: grid
     images: [{image: ./screenshot-2024-07-18-at-20-46-19.png, alt: Screenshot 2024 07 18 at 20 46 19}, {image: ./screenshot-2024-08-06-at-20-21-58.png, alt: Screenshot 2024 08 06 at 20 21 58}]
 ---
