@@ -8,6 +8,7 @@ collections:
   - performance
 cover: ./photo-2026-12-26-17-13-34.jpg
 blocks:
+  - type: title
   - type: canvas
     aspect: 4/5
     items: []
@@ -15,7 +16,6 @@ blocks:
       kind: image
       image: ./photo-2026-12-26-17-13-34.jpg
       grayscale: true
-  - type: title
   - type: credits
     items:
       - label: Performance
