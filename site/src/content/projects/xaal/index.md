@@ -3,7 +3,7 @@ title: Xaal
 year: 2024
 people:
   - hiri
-cover: ./photo-2026-12-26-18-57-15.jpg
+cover: ./xaal-cover-2.png
 blocks:
   - type: title
   - type: canvas
@@ -11,18 +11,27 @@ blocks:
     mobileMode: stack
     items:
       - type: image
-        image: ./photo-2026-12-26-18-57-18.jpg
-        x: -1.7
-        y: -107.9
-        width: 102.9
+        image: ./xaal-cover.png
+        x: 0.1
+        y: 0.2
+        width: 49.5
         rotate: 0
         z: 2
-  - type: text
-    width: narrow
-    text: |-
-      *Xaal* explores the skin as a shifting surface between body, geometry and animality. Generative patterns inspired by animal markings grow across the specific contours of each body part, allowing the body's own surface to shape the final form. Final patterns hence would be unique to the tattooee’s body part.
+      - type: text
+        text: |-
+          *Xaal* explores the skin as a shifting surface between body, geometry and animality. 
 
-      The work approaches tattooing as an act of becoming-animal, opening a passage beyond fixed bodily identities. Rather than depicting an animal, the patterns invite the body to enter an unfamiliar territory where human and animal forms begin to blur, mutate and coexist.
+          Generative patterns inspired by animal markings grow across the specific contours of each body part, allowing the body's own surface to shape the final form. Final patterns hence would be unique to the tattooee’s body part.
+
+          The work approaches tattooing as an act of becoming-animal, opening a passage beyond fixed bodily identities. Rather than depicting an animal, the patterns invite the body to enter an unfamiliar territory where human and animal forms begin to blur, mutate and coexist.
+        x: 53.8
+        y: 9.9
+        width: 25
+        rotate: 0
+        z: 3
+        size: 1.6
+        font: body
+        color: "#e8e4d9"
   - type: gallery
     layout: grid
     images:
